@@ -1,55 +1,122 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>사용자 가이드 - 반응속도 테스트</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="./js/header.js"></script>
     <style>
         body {
             font-family: "Pretendard", -apple-system, sans-serif;
             background-color: #f8fafc;
             color: #334155;
         }
+
         .bento-card {
             background: white;
             border-radius: 1.5rem;
             border: 1px solid #e2e8f0;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05),
-              0 2px 4px -1px rgba(0, 0, 0, 0.03);
+                0 2px 4px -1px rgba(0, 0, 0, 0.03);
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
+
         .bento-card:hover {
             transform: translateY(-5px);
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
-              0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
+
         .guide-step {
             border-left: 3px solid #3b82f6;
             padding-left: 1rem;
             margin-bottom: 1.5rem;
         }
+
         .tip-box {
             background: linear-gradient(135deg, #dbeafe, #ede9fe);
             border-radius: 12px;
             padding: 1.5rem;
             margin: 1rem 0;
         }
+
+        /* Mobile Menu */
+        #mobile-menu.open {
+            max-height: 800px;
+            opacity: 1;
+        }
     </style>
 </head>
+
 <body class="bg-slate-50">
-    <header class="bg-white shadow-sm">
-        <div class="container mx-auto px-4 py-6">
-            <div class="flex items-center justify-between">
-                <h1 class="text-2xl font-bold text-slate-900">사용자 가이드</h1>
-                <a href="index.html" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">
-                    <i class="fa-solid fa-arrow-left mr-2"></i>메인으로
+    <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200 shadow-sm">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-14">
+                <a href="./index.html" class="group flex items-center gap-2">
+                    <div
+                        class="w-7 h-7 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+                        <span class="text-white font-bold text-sm leading-none">R</span>
+                    </div>
+                    <span
+                        class="text-base font-bold text-slate-800 tracking-tight group-hover:text-blue-600 transition-colors">반응속도
+                        테스트</span>
                 </a>
+
+                <nav class="hidden md:flex items-center space-x-1 overflow-x-auto pb-1">
+                    <a href="./index.html"
+                        class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">홈</a>
+                    <a href="./valorant-banungsokdo-test.html"
+                        class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">발로란트</a>
+                    <a href="./sori-banungsokdo-test.html"
+                        class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">소리</a>
+                    <a href="./mobile-banungsokdo-test.html"
+                        class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">모바일</a>
+                    <a href="./pro-banungsokdo-test.html"
+                        class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">프로게이머</a>
+                    <a href="./banungsokdo-hyanghang-guide.html"
+                        class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">향상 가이드</a>
+                    <a href="./user-guide.html"
+                        class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">사용법</a>
+                </nav>
+
+                <div class="hidden md:flex items-center gap-4">
+                    <div
+                        class="flex items-center gap-2 text-xs font-medium text-slate-400 bg-slate-100 px-3 py-1.5 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        <span>1,240명 측정 중</span>
+                    </div>
+                </div>
+
+                <button id="mobile-menu-button"
+                    class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors"
+                    aria-label="모바일 메뉴 열기" aria-expanded="false" aria-controls="mobile-menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-lg z-50">
+            <div class="px-4 pt-2 pb-6 space-y-1 max-h-[80vh] overflow-y-auto">
+                <a href="./index.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">홈</a>
+                <a href="./valorant-banungsokdo-test.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">발로란트
+                    테스트</a>
+                <a href="./sori-banungsokdo-test.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">소리 반응
+                    테스트</a>
+                <a href="./mobile-banungsokdo-test.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">모바일
+                    테스트</a>
+                <a href="./pro-banungsokdo-test.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">프로게이머
+                    테스트</a>
+                <a href="./banungsokdo-hyanghang-guide.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">향상
+                    가이드</a>
+                <a href="./user-guide.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">사용자 가이드</a>
             </div>
         </div>
     </header>
+    <div class="pt-16"></div>
 
     <main class="container mx-auto px-4 py-12 max-w-4xl">
         <div class="text-center mb-12">
@@ -67,7 +134,7 @@
                     </span>
                     기본 사용법
                 </h3>
-                
+
                 <div class="space-y-6">
                     <div class="guide-step">
                         <h4 class="font-bold text-lg text-slate-800 mb-2">1. 준비 단계</h4>
@@ -75,21 +142,21 @@
                             테스트 시작 전에 조용한 환경에서 편안한 자세를 취하세요. 마우스나 터치스크린을 미리 준비해두면 좋습니다.
                         </p>
                     </div>
-                    
+
                     <div class="guide-step">
                         <h4 class="font-bold text-lg text-slate-800 mb-2">2. 테스트 시작</h4>
                         <p class="text-slate-600">
                             초록색 영역이 나타나면 최대한 빠르게 클릭하세요. 너무 빨리 클릭하면 반응되지 않으니 주의하세요.
                         </p>
                     </div>
-                    
+
                     <div class="guide-step">
                         <h4 class="font-bold text-lg text-slate-800 mb-2">3. 여러 차례 반복</h4>
                         <p class="text-slate-600">
                             정확한 측정을 위해 최소 5회 이상 테스트를 반복하세요. 평균값이 가장 정확한 반응속도를 나타냅니다.
                         </p>
                     </div>
-                    
+
                     <div class="guide-step">
                         <h4 class="font-bold text-lg text-slate-800 mb-2">4. 결과 확인</h4>
                         <p class="text-slate-600">
@@ -106,7 +173,7 @@
                     </span>
                     테스트 향상을 위한 팁
                 </h3>
-                
+
                 <div class="space-y-6">
                     <div class="tip-box">
                         <h4 class="font-bold text-lg text-slate-800 mb-2 flex items-center gap-2">
@@ -117,7 +184,7 @@
                             테스트 전에 충분한 휴식을 취하고, 손가락이나 마우스 조작에 집중하세요. 몸이 피곤할 때는 정확한 결과를 얻기 어렵습니다.
                         </p>
                     </div>
-                    
+
                     <div class="tip-box">
                         <h4 class="font-bold text-lg text-slate-800 mb-2 flex items-center gap-2">
                             <i class="fa-solid fa-chart-line text-blue-500"></i>
@@ -127,7 +194,7 @@
                             같은 자세와 환경에서 반복적으로 테스트하세요. 일관된 조건에서의 테스트가 더 정확한 향상을 보여줍니다.
                         </p>
                     </div>
-                    
+
                     <div class="tip-box">
                         <h4 class="font-bold text-lg text-slate-800 mb-2 flex items-center gap-2">
                             <i class="fa-solid fa-gamepad text-purple-500"></i>
@@ -137,7 +204,7 @@
                             훈련 모드를 사용하여 자신의 약점을 보완하고, 맞춤형 훈련을 받아보세요. 게임화 요소를 활용해 동기를 부여하세요.
                         </p>
                     </div>
-                    
+
                     <div class="tip-box">
                         <h4 class="font-bold text-lg text-slate-800 mb-2 flex items-center gap-2">
                             <i class="fa-solid fa-trophy text-orange-500"></i>
@@ -158,10 +225,11 @@
                 </span>
                 게임화 기능 활용법
             </h3>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="text-center p-6 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl">
-                    <div class="w-16 h-16 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 text-2xl mx-auto mb-4">
+                    <div
+                        class="w-16 h-16 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 text-2xl mx-auto mb-4">
                         <i class="fa-solid fa-star"></i>
                     </div>
                     <h4 class="font-bold text-lg text-slate-800 mb-2">업적 시스템</h4>
@@ -169,9 +237,10 @@
                         다양한 조건을 달성하면 업적을 받습니다. 첫 테스트, 일정 수준 이하의 기록 등 다양한 업적이 있습니다.
                     </p>
                 </div>
-                
+
                 <div class="text-center p-6 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl">
-                    <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-2xl mx-auto mb-4">
+                    <div
+                        class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-2xl mx-auto mb-4">
                         <i class="fa-solid fa-arrow-up"></i>
                     </div>
                     <h4 class="font-bold text-lg text-slate-800 mb-2">레벨 시스템</h4>
@@ -179,9 +248,10 @@
                         테스트를 통해 경험치를 얻고 레벨을 올릴 수 있습니다. 높은 레벨일수록 뛰어난 반응속도를 의미합니다.
                     </p>
                 </div>
-                
+
                 <div class="text-center p-6 bg-gradient-to-br from-green-50 to-teal-50 rounded-xl">
-                    <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-2xl mx-auto mb-4">
+                    <div
+                        class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-2xl mx-auto mb-4">
                         <i class="fa-solid fa-ranking-star"></i>
                     </div>
                     <h4 class="font-bold text-lg text-slate-800 mb-2">리더보드</h4>
@@ -199,36 +269,36 @@
                 </span>
                 자주 묻는 질문
             </h3>
-            
+
             <div class="space-y-4">
                 <div class="border-b border-slate-200 pb-4">
                     <h4 class="font-bold text-lg text-slate-800 mb-2">Q: 왜 너무 빨리 클릭하면 반응이 없나요?</h4>
                     <p class="text-slate-600">
-                        A: 테스트가 공정하게 이루어지도록 하기 위해, 너무 빠른 클릭(예: 기다리고 있는 경우)은 무효 처리됩니다. 
+                        A: 테스트가 공정하게 이루어지도록 하기 위해, 너무 빠른 클릭(예: 기다리고 있는 경우)은 무효 처리됩니다.
                         초록색 영역이 나타난 후에만 클릭이 유효합니다.
                     </p>
                 </div>
-                
+
                 <div class="border-b border-slate-200 pb-4">
                     <h4 class="font-bold text-lg text-slate-800 mb-2">Q: 어떤 장비가 가장 정확한 결과를 줄까요?</h4>
                     <p class="text-slate-600">
-                        A: 고감도 마우스 또는 터치스크린을 사용하는 것이 일반적으로 더 정확한 결과를 제공합니다. 
+                        A: 고감도 마우스 또는 터치스크린을 사용하는 것이 일반적으로 더 정확한 결과를 제공합니다.
                         디바이스의 응답 속도도 결과에 영향을 미칠 수 있습니다.
                     </p>
                 </div>
-                
+
                 <div class="border-b border-slate-200 pb-4">
                     <h4 class="font-bold text-lg text-slate-800 mb-2">Q: 훈련 모드는 어떻게 작동하나요?</h4>
                     <p class="text-slate-600">
-                        A: 훈련 모드는 사용자의 현재 실력을 분석하고, 약점을 보완할 수 있도록 맞춤형 훈련을 제공합니다. 
+                        A: 훈련 모드는 사용자의 현재 실력을 분석하고, 약점을 보완할 수 있도록 맞춤형 훈련을 제공합니다.
                         일정한 간격과 패턴으로 훈련 세션을 진행하며, 점진적으로 난이도를 조절합니다.
                     </p>
                 </div>
-                
+
                 <div class="pb-4">
                     <h4 class="font-bold text-lg text-slate-800 mb-2">Q: 정확한 측정을 위해 어떤 점을 주의해야 하나요?</h4>
                     <p class="text-slate-600">
-                        A: 일관된 조건에서 테스트하세요. 같은 장소, 같은 장비, 비슷한 시간대, 피로하지 않은 상태에서 테스트하면 
+                        A: 일관된 조건에서 테스트하세요. 같은 장소, 같은 장비, 비슷한 시간대, 피로하지 않은 상태에서 테스트하면
                         가장 정확한 결과를 얻을 수 있습니다.
                     </p>
                 </div>
@@ -247,4 +317,5 @@
         </div>
     </footer>
 </body>
+
 </html>

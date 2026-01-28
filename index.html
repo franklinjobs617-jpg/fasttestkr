@@ -1,1650 +1,1387 @@
 <!DOCTYPE html>
 <html lang="ko" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8">
-    <title>반응속도 테스트 - 당신의 피지컬은 몇 점인가요? | 실시간 반응속도 측정</title>
-    <meta name="description" content="정확한 반응속도 측정으로 당신의 순발력을 확인하세요. 0.001초 단위의 정밀한 측정과 게임화 요소로 즐겁게 훈련하고 실력을 향상시키세요.">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="게이머를 위한 가장 정확한 반응속도 측정 도구입니다. Faker 등 프로게이머의 기록과 당신의 피지컬 티어를 비교하고 순위를 확인하세요. 롤, 발로란트, 오버워치 유저 필수 사이트."
-    />
-    <meta
-      property="og:title"
-      content="게이머 반응속도 테스트 | 대한민국 e스포츠 표준 측정"
-    />
-    <meta
-      property="og:description"
-      content="0.001초의 승부. 당신의 반응속도는 상위 몇 %일까요? 지금 바로 측정하세요."
-    />
-    <title>
-      게이머 반응속도 테스트 | 정확한 반응 시간 측정 및 피지컬 티어 확인
-    </title>
-    <link rel="canonical" href="https://reactfasttest.com/" />
 
-    <script src="https://cdn.tailwindcss.com"></script>
+<head>
+  <meta charset="UTF-8">
+  <title>반응속도 테스트 - 당신의 피지컬은 몇 점인가요? | 실시간 반응속도 측정</title>
+  <meta name="description" content="정확한 반응속도 측정으로 당신의 순발력을 확인하세요. 0.001초 단위의 정밀한 측정과 게임화 요소로 즐겁게 훈련하고 실력을 향상시키세요.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="게이머를 위한 가장 정확한 반응속도 측정 도구입니다. Faker 등 프로게이머의 기록과 당신의 피지컬 티어를 비교하고 순위를 확인하세요. 롤, 발로란트, 오버워치 유저 필수 사이트." />
+  <meta property="og:title" content="게이머 반응속도 테스트 | 대한민국 e스포츠 표준 측정" />
+  <meta property="og:description" content="0.001초의 승부. 당신의 반응속도는 상위 몇 %일까요? 지금 바로 측정하세요." />
+  <title>
+    게이머 반응속도 테스트 | 정확한 반응 시간 측정 및 피지컬 티어 확인
+  </title>
+  <link rel="canonical" href="https://reactfasttest.com/" />
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-W0M9N2D341"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-W0M9N2D341");
-    </script>
-    <script type="text/javascript">
-      (function (c, l, a, r, i, t, y) {
-        c[a] =
-          c[a] ||
-          function () {
-            (c[a].q = c[a].q || []).push(arguments);
-          };
-        t = l.createElement(r);
-        t.async = 1;
-        t.src = "https://www.clarity.ms/tag/" + i;
-        y = l.getElementsByTagName(r)[0];
-        y.parentNode.insertBefore(t, y);
-      })(window, document, "clarity", "script", "ubx56eiglg");
-    </script>
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4059737187619820"
-      crossorigin="anonymous"
-    ></script>
-    <meta name="google-adsense-account" content="ca-pub-4059737187619820" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <link
-      rel="stylesheet"
-      as="style"
-      crossorigin
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"
-    />
-    <link
-      rel="preload"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      />
-    </noscript>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W0M9N2D341"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", "G-W0M9N2D341");
+  </script>
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] =
+        c[a] ||
+        function () {
+          (c[a].q = c[a].q || []).push(arguments);
+        };
+      t = l.createElement(r);
+      t.async = 1;
+      t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0];
+      y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "ubx56eiglg");
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4059737187619820"
+    crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4059737187619820" />
 
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ["Pretendard", "sans-serif"],
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style"
+    onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </noscript>
+
+  <script src="./js/header.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Pretendard", "sans-serif"],
+          },
+          colors: {
+            brand: {
+              blue: "#3b82f6",
+              dark: "#0f172a",
+              bg: "#f8fafc",
             },
-            colors: {
-              brand: {
-                blue: "#3b82f6",
-                dark: "#0f172a",
-                bg: "#f8fafc",
-              },
+          },
+          animation: {
+            "bounce-slight": "bounceSlight 2s infinite",
+            "pulse-glow": "pulseGlow 2s infinite",
+            float: "float 6s ease-in-out infinite",
+            "pulse-slow": "pulseSlow 3s ease-in-out infinite",
+          },
+          keyframes: {
+            bounceSlight: {
+              "0%, 100%": { transform: "translateY(-5%)" },
+              "50%": { transform: "translateY(0)" },
             },
-            animation: {
-              "bounce-slight": "bounceSlight 2s infinite",
-              "pulse-glow": "pulseGlow 2s infinite",
-              float: "float 6s ease-in-out infinite",
-              "pulse-slow": "pulseSlow 3s ease-in-out infinite",
+            pulseGlow: {
+              "0%, 100%": { boxShadow: "0 0 15px rgba(59, 130, 246, 0.3)" },
+              "50%": { boxShadow: "0 0 25px rgba(59, 130, 246, 0.6)" },
             },
-            keyframes: {
-              bounceSlight: {
-                "0%, 100%": { transform: "translateY(-5%)" },
-                "50%": { transform: "translateY(0)" },
-              },
-              pulseGlow: {
-                "0%, 100%": { boxShadow: "0 0 15px rgba(59, 130, 246, 0.3)" },
-                "50%": { boxShadow: "0 0 25px rgba(59, 130, 246, 0.6)" },
-              },
-              float: {
-                "0%, 100%": { transform: "translateY(0)" },
-                "50%": { transform: "translateY(-20px)" },
-              },
-              pulseSlow: {
-                "0%, 100%": { opacity: 1 },
-                "50%": { opacity: 0.7 },
-              },
+            float: {
+              "0%, 100%": { transform: "translateY(0)" },
+              "50%": { transform: "translateY(-20px)" },
+            },
+            pulseSlow: {
+              "0%, 100%": { opacity: 1 },
+              "50%": { opacity: 0.7 },
             },
           },
         },
-      };
-    </script>
+      },
+    };
+  </script>
 
-    <style>
-      body {
-        font-family: "Pretendard", -apple-system, sans-serif;
-        background-color: #f8fafc;
-        color: #334155;
-        overflow-x: hidden;
-      }
+  <style>
+    body {
+      font-family: "Pretendard", -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #334155;
+      overflow-x: hidden;
+    }
 
-      .gradient-text {
-        background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
+    .gradient-text {
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-      .bento-card {
-        background: white;
-        border-radius: 1.5rem;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05),
-          0 2px 4px -1px rgba(0, 0, 0, 0.03);
-        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-          box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      }
-      
-      /* Responsive typography */
-      @media (max-width: 768px) {
-        .text-4xl { font-size: 1.5rem; }
-        .text-5xl { font-size: 1.75rem; }
-        .text-6xl { font-size: 2rem; }
-      }
-      .bento-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
-          0 10px 10px -5px rgba(0, 0, 0, 0.04);
-      }
-      
-      .animate-pulse-slow {
-        animation: pulse-slow 3s ease-in-out infinite;
-      }
-      
-      .transition-all {
-        transition: all 0.3s ease;
-      }
-      
-      .hover\:scale-\[1\.02\]:hover {
-        transform: scale(1.02);
+    .bento-card {
+      background: white;
+      border-radius: 1.5rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05),
+        0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Responsive typography */
+    @media (max-width: 768px) {
+      .text-4xl {
+        font-size: 1.5rem;
       }
 
-      .no-select {
-        user-select: none;
-        -webkit-user-select: none;
+      .text-5xl {
+        font-size: 1.75rem;
       }
 
-      /* Game Area Specifics */
-      .game-container {
-        cursor: pointer;
-        transition: background-color 0.1s;
+      .text-6xl {
+        font-size: 2rem;
       }
-      .game-container.waiting {
-        cursor: wait;
-      }
+    }
 
-      /* Mobile Menu */
-      #mobile-menu {
-        transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
-        max-height: 0;
-        opacity: 0;
-        overflow: hidden;
-      }
-      #mobile-menu.open {
-        max-height: 500px;
-        opacity: 1;
-      }
+    .bento-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+        0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
 
-      /* Subtle Background Grid */
-      .bg-grid {
-        background-size: 40px 40px;
-        background-image: linear-gradient(
-            to right,
-            rgba(203, 213, 225, 0.3) 1px,
-            transparent 1px
-          ),
-          linear-gradient(
-            to bottom,
-            rgba(203, 213, 225, 0.3) 1px,
-            transparent 1px
-          );
-        mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
-        -webkit-mask-image: linear-gradient(
-          to bottom,
+    .animate-pulse-slow {
+      animation: pulse-slow 3s ease-in-out infinite;
+    }
+
+    .transition-all {
+      transition: all 0.3s ease;
+    }
+
+    .hover\:scale-\[1\.02\]:hover {
+      transform: scale(1.02);
+    }
+
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Game Area Specifics */
+    .game-container {
+      cursor: pointer;
+      transition: background-color 0.1s;
+    }
+
+    .game-container.waiting {
+      cursor: wait;
+    }
+
+    /* Mobile Menu */
+    #mobile-menu.open {
+      max-height: 800px;
+      opacity: 1;
+    }
+
+    /* Subtle Background Grid */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right,
+          rgba(203, 213, 225, 0.3) 1px,
+          transparent 1px),
+        linear-gradient(to bottom,
+          rgba(203, 213, 225, 0.3) 1px,
+          transparent 1px);
+      mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom,
           black 40%,
-          transparent 100%
-        );
-      }
+          transparent 100%);
+    }
 
-      .glass-panel {
-        background: rgba(255, 255, 255, 0.7);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.5);
-      }
-    </style>
-  </head>
-  <body class="bg-slate-50 relative">
-    <div class="fixed inset-0 bg-grid z-[-1] pointer-events-none"></div>
-    <div
-      class="fixed top-[-5%] right-[-5%] w-[500px] h-[500px] bg-blue-200/30 rounded-full blur-[100px] -z-10 animate-float pointer-events-none"
-    ></div>
-    <div
-      class="fixed bottom-[-5%] left-[-5%] w-[500px] h-[500px] bg-indigo-200/30 rounded-full blur-[100px] -z-10 animate-float pointer-events-none"
-      style="animation-delay: -3s"
-    ></div>
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+  </style>
+</head>
 
-    <header
-      class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200 shadow-sm"
-    >
-      <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-14">
-          <a href="/" class="group flex items-center gap-2">
+<body class="bg-slate-50 relative">
+  <div class="fixed inset-0 bg-grid z-[-1] pointer-events-none"></div>
+  <div
+    class="fixed top-[-5%] right-[-5%] w-[500px] h-[500px] bg-blue-200/30 rounded-full blur-[100px] -z-10 animate-float pointer-events-none">
+  </div>
+  <div
+    class="fixed bottom-[-5%] left-[-5%] w-[500px] h-[500px] bg-indigo-200/30 rounded-full blur-[100px] -z-10 animate-float pointer-events-none"
+    style="animation-delay: -3s"></div>
+
+  <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200 shadow-sm">
+    <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-14">
+        <a href="./index.html" class="group flex items-center gap-2">
+          <div
+            class="w-7 h-7 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+            <span class="text-white font-bold text-sm leading-none">R</span>
+          </div>
+          <span
+            class="text-base font-bold text-slate-800 tracking-tight group-hover:text-blue-600 transition-colors">반응속도
+            테스트</span>
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-1 overflow-x-auto pb-1">
+          <a href="./index.html"
+            class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">홈</a>
+          <a href="./valorant-banungsokdo-test.html"
+            class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">발로란트</a>
+          <a href="./sori-banungsokdo-test.html"
+            class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">소리</a>
+          <a href="./mobile-banungsokdo-test.html"
+            class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">모바일</a>
+          <a href="./pro-banungsokdo-test.html"
+            class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">프로게이머</a>
+          <a href="./banungsokdo-hyanghang-guide.html"
+            class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">향상 가이드</a>
+          <a href="./user-guide.html"
+            class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">사용법</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-4">
+          <div class="flex items-center gap-2 text-xs font-medium text-slate-400 bg-slate-100 px-3 py-1.5 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+            <span>1,240명 측정 중</span>
+          </div>
+        </div>
+
+        <button id="mobile-menu-button"
+          class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" aria-label="모바일 메뉴 열기"
+          aria-expanded="false" aria-controls="mobile-menu">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-lg z-50">
+      <div class="px-4 pt-2 pb-6 space-y-1 max-h-[80vh] overflow-y-auto">
+        <a href="./index.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">홈</a>
+        <a href="./valorant-banungsokdo-test.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">발로란트 테스트</a>
+        <a href="./sori-banungsokdo-test.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">소리 반응 테스트</a>
+        <a href="./mobile-banungsokdo-test.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">모바일 테스트</a>
+        <a href="./pro-banungsokdo-test.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">프로게이머 테스트</a>
+        <a href="./banungsokdo-hyanghang-guide.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">향상 가이드</a>
+        <a href="./user-guide.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">사용자 가이드</a>
+      </div>
+    </div>
+  </header>
+  <main class="pt-16 pb-20">
+    <section class="container mx-auto px-4 max-w-7xl mb-16">
+      <div class="flex flex-col lg:flex-row gap-8 items-stretch">
+        <div class="lg:w-5/12 flex flex-col justify-center text-center lg:text-left z-10 order-2 lg:order-1">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold mb-4 w-fit mx-auto lg:mx-0">
+            <span class="animate-pulse">●</span> LIVE SERVER
+          </div>
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 mb-6 tracking-tight leading-[1.1]">
+            당신의 <span class="gradient-text">피지컬</span>은<br />
+            몇 점인가요?
+          </h1>
+          <p class="text-lg text-slate-500 mb-8 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            0.001초가 승패를 가릅니다. 지금 바로 당신의 반응속도를 측정하고 전
+            세계 게이머들과 비교해보세요.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 lg:mb-0">
             <div
-              class="w-7 h-7 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform"
-            >
-              <span class="text-white font-bold text-sm leading-none">R</span>
+              class="p-4 bg-gradient-to-br from-slate-50 to-blue-50 rounded-2xl border border-slate-200 shadow-sm text-center transition-transform hover:scale-[1.02]">
+              <div class="text-xs text-slate-500 font-bold mb-1 flex items-center justify-center gap-1">
+                <i class="fa-solid fa-crown text-yellow-500"></i> 상위 1%
+              </div>
+              <div class="text-xl font-black text-slate-800">135ms</div>
             </div>
-            <span
-              class="text-base font-bold text-slate-800 tracking-tight group-hover:text-blue-600 transition-colors"
-              >반응속도 테스트</span
-            >
-          </a>
-
-          <nav class="hidden md:flex items-center space-x-1 overflow-x-auto pb-1">
-            <a
-              href="./index.html"
-              class="nav-link px-3.5 py-2 rounded-full text-sm font-bold text-blue-600 bg-blue-50 whitespace-nowrap"
-              data-page="home"
-              >홈</a
-            >
-            <a
-              href="./valorant-banungsokdo-test.html"
-              class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap"
-              data-page="valorant"
-              >발로란트</a
-            >
-            <a
-              href="./sori-banungsokdo-test.html"
-              class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap"
-              data-page="sound"
-              >소리</a
-            >
-            <a
-              href="./mobile-banungsokdo-test.html"
-              class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap"
-              data-page="mobile"
-              >모바일</a
-            >
-            <a
-              href="./pro-banungsokdo-test.html"
-              class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap"
-              data-page="pro"
-              >프로게이머</a
-            >
-            <a
-              href="./banungsokdo-hyanghang-guide.html"
-              class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap"
-              data-page="guide"
-              >향상 가이드</a
-            >
-          </nav>
-
-          <div class="hidden md:flex items-center gap-4">
             <div
-              class="flex items-center gap-2 text-xs font-medium text-slate-400 bg-slate-100 px-3 py-1.5 rounded-full"
-            >
-              <span
-                class="w-2 h-2 rounded-full bg-green-500 animate-pulse"
-              ></span>
-              <span>1,240명 측정 중</span>
+              class="p-4 bg-gradient-to-br from-slate-50 to-indigo-50 rounded-2xl border border-slate-200 shadow-sm text-center transition-transform hover:scale-[1.02]">
+              <div class="text-xs text-slate-500 font-bold mb-1 flex items-center justify-center gap-1">
+                <i class="fa-solid fa-users text-indigo-500"></i> 평균
+              </div>
+              <div class="text-xl font-black text-indigo-600">250ms</div>
+            </div>
+            <div
+              class="p-4 bg-gradient-to-br from-slate-50 to-purple-50 rounded-2xl border border-slate-200 shadow-sm text-center transition-transform hover:scale-[1.02]">
+              <div class="text-xs text-slate-500 font-bold mb-1 flex items-center justify-center gap-1">
+                <i class="fa-solid fa-trophy text-purple-500"></i> 내 최고기록
+              </div>
+              <div id="high-score" class="text-xl font-black text-purple-600">
+                -
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:w-7/12 relative group">
+          <div
+            class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-[2.2rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200">
+          </div>
+
+          <div class="relative bg-white rounded-[2rem] p-2 shadow-2xl h-full min-h-[400px] flex flex-col">
+            <div id="reaction-box" role="button" tabindex="0" aria-label="반응속도 테스트 시작 - 화면을 클릭하거나 스페이스바를 눌러 시작하세요"
+              class="game-container relative flex-grow w-full rounded-[1.5rem] bg-gradient-to-br from-slate-800 to-slate-900 overflow-hidden select-none flex flex-col items-center justify-center transition-all duration-300 ring-4 ring-transparent hover:ring-slate-200 shadow-inner">
+              <div id="box-bg"
+                class="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-900 transition-colors duration-200">
+              </div>
+
+              <div
+                class="relative z-10 text-center transform transition-transform duration-300 group-hover:scale-[1.02] px-4">
+                <div id="box-icon"
+                  class="text-6xl md:text-7xl mb-6 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 animate-pulse-slow transition-opacity duration-200">
+                  <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h2 id="box-title"
+                  class="text-4xl md:text-5xl font-black text-white mb-3 tracking-tight font-sans drop-shadow-lg">
+                  테스트 시작
+                </h2>
+                <p id="box-subtitle"
+                  class="text-slate-300 font-medium bg-white/10 px-6 py-2.5 rounded-full inline-block backdrop-blur-md border border-white/20 shadow-sm">
+                  화면을 클릭하면 시작합니다
+                </p>
+              </div>
+
+              <div class="absolute top-6 right-6 z-20">
+                <span id="stat-count-badge"
+                  class="px-3.5 py-1.5 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 text-white rounded-full text-sm font-bold backdrop-blur-md border border-white/20 shadow-sm flex items-center gap-1.5">
+                  <i class="fa-solid fa-play text-xs"></i> 준비
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-3 grid grid-cols-2 gap-3">
+              <div
+                class="bg-gradient-to-br from-white to-slate-50 rounded-xl p-4 flex items-center justify-between border border-slate-200 shadow-sm transition-all duration-300 hover:shadow-md">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
+                    <i class="fa-solid fa-bolt text-blue-600 text-xs"></i>
+                  </div>
+                  <div>
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">현재 기록</span>
+                    <div class="text-lg font-black text-slate-800">
+                      <span id="stat-current">-</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="bg-gradient-to-br from-white to-slate-50 rounded-xl p-4 flex items-center justify-between border border-slate-200 shadow-sm transition-all duration-300 hover:shadow-md">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center">
+                    <i class="fa-solid fa-chart-line text-indigo-600 text-xs"></i>
+                  </div>
+                  <div>
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">평균 기록</span>
+                    <div class="text-lg font-black text-indigo-600">
+                      <span id="stat-avg">-</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <button
-            id="mobile-menu-button"
-            class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors"
-            aria-label="모바일 메뉴 열기"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-          >
-            <i class="fa-solid fa-bars text-xl"></i>
+          <div id="controls-container" class="hidden absolute top-[calc(50%+4rem)] left-1/2 -translate-x-1/2 z-30">
+            <button id="btn-restart"
+              class="px-8 py-3 bg-white text-slate-900 rounded-xl font-bold hover:bg-slate-100 hover:scale-105 transition-all shadow-xl shadow-black/20 flex items-center gap-2">
+              <i class="fa-solid fa-rotate-right"></i> 다시 시작
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container mx-auto px-4 max-w-7xl mb-24">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-12 mb-2 flex items-end justify-between">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">
+              상세 분석 리포트
+            </h2>
+            <p class="text-slate-500 text-sm">빅데이터 기반의 내 위치 확인</p>
+          </div>
+        </div>
+
+        <div class="md:col-span-8 bento-card p-6 md:p-8 relative overflow-hidden group">
+          <div class="flex items-center justify-between mb-6 relative z-10">
+            <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600"><i
+                  class="fa-solid fa-chart-line"></i></span>
+              전체 유저 분포도
+            </h3>
+            <select
+              class="text-xs bg-slate-100 border-none rounded px-2 py-1 text-slate-500 cursor-pointer hover:bg-slate-200 transition">
+              <option>All Time</option>
+              <option>Today</option>
+            </select>
+          </div>
+          <div class="w-full h-64 md:h-80 relative z-10">
+            <canvas id="distributionChart"></canvas>
+          </div>
+          <div
+            class="absolute -right-20 -bottom-20 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl group-hover:bg-blue-500/10 transition-colors">
+          </div>
+        </div>
+
+        <div class="md:col-span-4 bento-card p-0 bg-slate-900 text-white overflow-hidden relative flex flex-col">
+          <div class="p-6 md:p-8 relative z-10 flex-grow">
+            <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+              <i class="fa-solid fa-crown text-yellow-400"></i> 티어 시스템
+            </h3>
+
+            <div class="space-y-3">
+              <div
+                class="flex items-center justify-between p-3 rounded-xl bg-white/10 hover:bg-white/15 transition-colors border border-white/5 cursor-default group">
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 rounded-full bg-yellow-400 shadow-[0_0_10px_rgba(250,204,21,0.5)]"></div>
+                  <span class="font-bold text-yellow-100 text-sm group-hover:text-white">CHALLENGER</span>
+                </div>
+                <span class="font-mono text-xs opacity-70">~ 150ms</span>
+              </div>
+              <div
+                class="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5 cursor-default">
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 rounded-full bg-red-400"></div>
+                  <span class="font-bold text-red-100 text-sm">GRANDMASTER</span>
+                </div>
+                <span class="font-mono text-xs opacity-70">~ 180ms</span>
+              </div>
+              <div
+                class="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5 cursor-default">
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 rounded-full bg-purple-400"></div>
+                  <span class="font-bold text-purple-100 text-sm">DIAMOND</span>
+                </div>
+                <span class="font-mono text-xs opacity-70">~ 220ms</span>
+              </div>
+              <div
+                class="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5 cursor-default">
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                  <span class="font-bold text-green-100 text-sm">PLATINUM</span>
+                </div>
+                <span class="font-mono text-xs opacity-70">~ 260ms</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white/5 p-4 text-center border-t border-white/5">
+            <p class="text-xs text-slate-400">
+              전 세계 상위 0.1%에 도전하세요
+            </p>
+          </div>
+
+          <div
+            class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full blur-[80px] opacity-30">
+          </div>
+        </div>
+
+        <!-- 게임화 기능 패널 -->
+        <div id="gamification-panel"
+          class="md:col-span-6 bento-card p-6 md:p-8 bg-gradient-to-br from-indigo-50 to-purple-50 border-indigo-100">
+          <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+            <span
+              class="w-8 h-8 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center text-white">
+              <i class="fa-solid fa-crown"></i>
+            </span>
+            내 성과
+          </h3>
+
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div
+              class="bg-gradient-to-br from-white to-slate-50 p-4 rounded-xl shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md">
+              <div class="text-xs text-slate-500 font-bold mb-1 flex items-center gap-1">
+                <i class="fa-solid fa-arrow-up text-indigo-500"></i> 내 레벨
+              </div>
+              <div id="user-level" class="text-xl font-black text-slate-800">1</div>
+              <div id="level-progress" class="w-full bg-slate-200 rounded-full h-2.5 mt-2 overflow-hidden">
+                <div id="level-progress-bar"
+                  class="bg-gradient-to-r from-indigo-500 to-purple-500 h-2.5 rounded-full transition-all duration-500 ease-out"
+                  style="width: 0%;"></div>
+              </div>
+            </div>
+            <div
+              class="bg-gradient-to-br from-white to-slate-50 p-4 rounded-xl shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md">
+              <div class="text-xs text-slate-500 font-bold mb-1 flex items-center gap-1">
+                <i class="fa-solid fa-coins text-purple-500"></i> 내 경험치
+              </div>
+              <div id="user-exp" class="text-xl font-black text-purple-600">0</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="flex justify-between text-sm font-bold mb-2">
+              <span class="text-slate-800 flex items-center gap-1">
+                <i class="fa-solid fa-trophy text-yellow-500"></i> 업적
+              </span>
+              <span id="achievements-count" class="text-indigo-600 font-mono">0/12</span>
+            </div>
+            <div id="achievements-list"
+              class="h-24 overflow-y-auto bg-white/50 rounded-lg p-3 border border-slate-200/50">
+              <div class="text-sm text-slate-500 text-center pt-6">획득한 업적이 없습니다</div>
+            </div>
+          </div>
+
+          <button id="view-achievements-btn"
+            class="w-full py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold rounded-xl transition-all duration-300 shadow-md hover:shadow-lg">
+            <i class="fa-solid fa-eye mr-2"></i> 업적 전체 보기
           </button>
         </div>
-      </div>
 
-      <div
-        id="mobile-menu"
-        class="md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-lg z-50"
-      >
-        <div class="px-4 pt-2 pb-6 space-y-1 max-h-[80vh] overflow-y-auto">
-          <a
-            href="./index.html"
-            class="nav-link block px-3 py-3.5 rounded-xl text-base font-semibold text-blue-600 bg-blue-50"
-            data-page="home"
-            >홈</a
-          >
-          <a
-            href="./valorant-banungsokdo-test.html"
-            class="nav-link block px-3 py-3.5 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50"
-            data-page="valorant"
-            >발로란트 테스트</a
-          >
-          <a
-            href="./sori-banungsokdo-test.html"
-            class="nav-link block px-3 py-3.5 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50"
-            data-page="sound"
-            >소리 반응 테스트</a
-          >
-          <a
-            href="./mobile-banungsokdo-test.html"
-            class="nav-link block px-3 py-3.5 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50"
-            data-page="mobile"
-            >모바일 테스트</a
-          >
-          <a
-            href="./pro-banungsokdo-test.html"
-            class="nav-link block px-3 py-3.5 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50"
-            data-page="pro"
-            >프로게이머 테스트</a
-          >
-          <a
-            href="./banungsokdo-hyanghang-guide.html"
-            class="nav-link block px-3 py-3.5 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50"
-            data-page="guide"
-            >향상 가이드</a
-          >
-        </div>
-      </div>
-    </header>
-    <main class="pt-16 pb-20">
-      <section class="container mx-auto px-4 max-w-7xl mb-16">
-        <div class="flex flex-col lg:flex-row gap-8 items-stretch">
-          <div
-            class="lg:w-5/12 flex flex-col justify-center text-center lg:text-left z-10 order-2 lg:order-1"
-          >
-            <div
-              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold mb-4 w-fit mx-auto lg:mx-0"
-            >
-              <span class="animate-pulse">●</span> LIVE SERVER
-            </div>
-            <h1
-              class="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 mb-6 tracking-tight leading-[1.1]"
-            >
-              당신의 <span class="gradient-text">피지컬</span>은<br />
-              몇 점인가요?
-            </h1>
-            <p
-              class="text-lg text-slate-500 mb-8 leading-relaxed max-w-xl mx-auto lg:mx-0"
-            >
-              0.001초가 승패를 가릅니다. 지금 바로 당신의 반응속도를 측정하고 전
-              세계 게이머들과 비교해보세요.
-            </p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 lg:mb-0">
-              <div
-                class="p-4 bg-gradient-to-br from-slate-50 to-blue-50 rounded-2xl border border-slate-200 shadow-sm text-center transition-transform hover:scale-[1.02]"
-              >
-                <div class="text-xs text-slate-500 font-bold mb-1 flex items-center justify-center gap-1">
-                  <i class="fa-solid fa-crown text-yellow-500"></i> 상위 1%
-                </div>
-                <div class="text-xl font-black text-slate-800">135ms</div>
-              </div>
-              <div
-                class="p-4 bg-gradient-to-br from-slate-50 to-indigo-50 rounded-2xl border border-slate-200 shadow-sm text-center transition-transform hover:scale-[1.02]"
-              >
-                <div class="text-xs text-slate-500 font-bold mb-1 flex items-center justify-center gap-1">
-                  <i class="fa-solid fa-users text-indigo-500"></i> 평균
-                </div>
-                <div class="text-xl font-black text-indigo-600">250ms</div>
-              </div>
-              <div
-                class="p-4 bg-gradient-to-br from-slate-50 to-purple-50 rounded-2xl border border-slate-200 shadow-sm text-center transition-transform hover:scale-[1.02]"
-              >
-                <div class="text-xs text-slate-500 font-bold mb-1 flex items-center justify-center gap-1">
-                  <i class="fa-solid fa-trophy text-purple-500"></i> 내 최고기록
-                </div>
-                <div id="high-score" class="text-xl font-black text-purple-600">
-                  -
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:w-7/12 relative group">
-            <div
-              class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-[2.2rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"
-            ></div>
-
-            <div
-              class="relative bg-white rounded-[2rem] p-2 shadow-2xl h-full min-h-[400px] flex flex-col"
-            >
-              <div
-                id="reaction-box"
-                role="button"
-                tabindex="0"
-                aria-label="반응속도 테스트 시작 - 화면을 클릭하거나 스페이스바를 눌러 시작하세요"
-                class="game-container relative flex-grow w-full rounded-[1.5rem] bg-gradient-to-br from-slate-800 to-slate-900 overflow-hidden select-none flex flex-col items-center justify-center transition-all duration-300 ring-4 ring-transparent hover:ring-slate-200 shadow-inner"
-              >
-                <div
-                  id="box-bg"
-                  class="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-900 transition-colors duration-200"
-                ></div>
-
-                <div
-                  class="relative z-10 text-center transform transition-transform duration-300 group-hover:scale-[1.02] px-4"
-                >
-                  <div
-                    id="box-icon"
-                    class="text-6xl md:text-7xl mb-6 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 animate-pulse-slow transition-opacity duration-200"
-                  >
-                    <i class="fa-solid fa-bolt"></i>
-                  </div>
-                  <h2
-                    id="box-title"
-                    class="text-4xl md:text-5xl font-black text-white mb-3 tracking-tight font-sans drop-shadow-lg"
-                  >
-                    테스트 시작
-                  </h2>
-                  <p
-                    id="box-subtitle"
-                    class="text-slate-300 font-medium bg-white/10 px-6 py-2.5 rounded-full inline-block backdrop-blur-md border border-white/20 shadow-sm"
-                  >
-                    화면을 클릭하면 시작합니다
-                  </p>
-                </div>
-
-                <div class="absolute top-6 right-6 z-20">
-                  <span
-                    id="stat-count-badge"
-                    class="px-3.5 py-1.5 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 text-white rounded-full text-sm font-bold backdrop-blur-md border border-white/20 shadow-sm flex items-center gap-1.5"
-                  >
-                    <i class="fa-solid fa-play text-xs"></i> 준비
-                  </span>
-                </div>
-              </div>
-
-              <div class="mt-3 grid grid-cols-2 gap-3">
-                <div
-                  class="bg-gradient-to-br from-white to-slate-50 rounded-xl p-4 flex items-center justify-between border border-slate-200 shadow-sm transition-all duration-300 hover:shadow-md"
-                >
-                  <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
-                      <i class="fa-solid fa-bolt text-blue-600 text-xs"></i>
-                    </div>
-                    <div>
-                      <span class="text-xs font-bold text-slate-500 uppercase tracking-wide"
-                        >현재 기록</span
-                      >
-                      <div class="text-lg font-black text-slate-800">
-                        <span id="stat-current">-</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div
-                  class="bg-gradient-to-br from-white to-slate-50 rounded-xl p-4 flex items-center justify-between border border-slate-200 shadow-sm transition-all duration-300 hover:shadow-md"
-                >
-                  <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center">
-                      <i class="fa-solid fa-chart-line text-indigo-600 text-xs"></i>
-                    </div>
-                    <div>
-                      <span class="text-xs font-bold text-slate-500 uppercase tracking-wide"
-                        >평균 기록</span
-                      >
-                      <div class="text-lg font-black text-indigo-600">
-                        <span id="stat-avg">-</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div
-              id="controls-container"
-              class="hidden absolute top-[calc(50%+4rem)] left-1/2 -translate-x-1/2 z-30"
-            >
-              <button
-                id="btn-restart"
-                class="px-8 py-3 bg-white text-slate-900 rounded-xl font-bold hover:bg-slate-100 hover:scale-105 transition-all shadow-xl shadow-black/20 flex items-center gap-2"
-              >
-                <i class="fa-solid fa-rotate-right"></i> 다시 시작
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="container mx-auto px-4 max-w-7xl mb-24">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-          <div class="md:col-span-12 mb-2 flex items-end justify-between">
-            <div>
-              <h2 class="text-2xl font-bold text-slate-900">
-                상세 분석 리포트
-              </h2>
-              <p class="text-slate-500 text-sm">빅데이터 기반의 내 위치 확인</p>
-            </div>
-          </div>
-
-          <div
-            class="md:col-span-8 bento-card p-6 md:p-8 relative overflow-hidden group"
-          >
-            <div class="flex items-center justify-between mb-6 relative z-10">
-              <h3
-                class="text-xl font-bold text-slate-900 flex items-center gap-2"
-              >
-                <span
-                  class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600"
-                  ><i class="fa-solid fa-chart-line"></i
-                ></span>
-                전체 유저 분포도
-              </h3>
-              <select
-                class="text-xs bg-slate-100 border-none rounded px-2 py-1 text-slate-500 cursor-pointer hover:bg-slate-200 transition"
-              >
-                <option>All Time</option>
-                <option>Today</option>
-              </select>
-            </div>
-            <div class="w-full h-64 md:h-80 relative z-10">
-              <canvas id="distributionChart"></canvas>
-            </div>
-            <div
-              class="absolute -right-20 -bottom-20 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl group-hover:bg-blue-500/10 transition-colors"
-            ></div>
-          </div>
-
-          <div
-            class="md:col-span-4 bento-card p-0 bg-slate-900 text-white overflow-hidden relative flex flex-col"
-          >
-            <div class="p-6 md:p-8 relative z-10 flex-grow">
-              <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
-                <i class="fa-solid fa-crown text-yellow-400"></i> 티어 시스템
-              </h3>
-
-              <div class="space-y-3">
-                <div
-                  class="flex items-center justify-between p-3 rounded-xl bg-white/10 hover:bg-white/15 transition-colors border border-white/5 cursor-default group"
-                >
-                  <div class="flex items-center gap-3">
-                    <div
-                      class="w-2 h-2 rounded-full bg-yellow-400 shadow-[0_0_10px_rgba(250,204,21,0.5)]"
-                    ></div>
-                    <span
-                      class="font-bold text-yellow-100 text-sm group-hover:text-white"
-                      >CHALLENGER</span
-                    >
-                  </div>
-                  <span class="font-mono text-xs opacity-70">~ 150ms</span>
-                </div>
-                <div
-                  class="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5 cursor-default"
-                >
-                  <div class="flex items-center gap-3">
-                    <div class="w-2 h-2 rounded-full bg-red-400"></div>
-                    <span class="font-bold text-red-100 text-sm"
-                      >GRANDMASTER</span
-                    >
-                  </div>
-                  <span class="font-mono text-xs opacity-70">~ 180ms</span>
-                </div>
-                <div
-                  class="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5 cursor-default"
-                >
-                  <div class="flex items-center gap-3">
-                    <div class="w-2 h-2 rounded-full bg-purple-400"></div>
-                    <span class="font-bold text-purple-100 text-sm"
-                      >DIAMOND</span
-                    >
-                  </div>
-                  <span class="font-mono text-xs opacity-70">~ 220ms</span>
-                </div>
-                <div
-                  class="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5 cursor-default"
-                >
-                  <div class="flex items-center gap-3">
-                    <div class="w-2 h-2 rounded-full bg-green-400"></div>
-                    <span class="font-bold text-green-100 text-sm"
-                      >PLATINUM</span
-                    >
-                  </div>
-                  <span class="font-mono text-xs opacity-70">~ 260ms</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="bg-white/5 p-4 text-center border-t border-white/5">
-              <p class="text-xs text-slate-400">
-                전 세계 상위 0.1%에 도전하세요
-              </p>
-            </div>
-
-            <div
-              class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full blur-[80px] opacity-30"
-            ></div>
-          </div>
-
-          <!-- 게임화 기능 패널 -->
-          <div id="gamification-panel" class="md:col-span-6 bento-card p-6 md:p-8 bg-gradient-to-br from-indigo-50 to-purple-50 border-indigo-100">
-            <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-              <span class="w-8 h-8 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center text-white">
-                <i class="fa-solid fa-crown"></i>
-              </span>
-              내 성과
-            </h3>
-            
-            <div class="grid grid-cols-2 gap-4 mb-6">
-              <div class="bg-gradient-to-br from-white to-slate-50 p-4 rounded-xl shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md">
-                <div class="text-xs text-slate-500 font-bold mb-1 flex items-center gap-1">
-                  <i class="fa-solid fa-arrow-up text-indigo-500"></i> 내 레벨
-                </div>
-                <div id="user-level" class="text-xl font-black text-slate-800">1</div>
-                <div id="level-progress" class="w-full bg-slate-200 rounded-full h-2.5 mt-2 overflow-hidden">
-                  <div id="level-progress-bar" class="bg-gradient-to-r from-indigo-500 to-purple-500 h-2.5 rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
-                </div>
-              </div>
-              <div class="bg-gradient-to-br from-white to-slate-50 p-4 rounded-xl shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md">
-                <div class="text-xs text-slate-500 font-bold mb-1 flex items-center gap-1">
-                  <i class="fa-solid fa-coins text-purple-500"></i> 내 경험치
-                </div>
-                <div id="user-exp" class="text-xl font-black text-purple-600">0</div>
-              </div>
-            </div>
-            
-            <div class="mb-4">
+        <div class="md:col-span-6 bento-card p-6 md:p-8">
+          <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center text-purple-600"><i
+                class="fa-solid fa-gamepad"></i></span>
+            프로게이머 비교
+          </h3>
+          <div class="space-y-6">
+            <div class="group">
               <div class="flex justify-between text-sm font-bold mb-2">
-                <span class="text-slate-800 flex items-center gap-1">
-                  <i class="fa-solid fa-trophy text-yellow-500"></i> 업적
-                </span>
-                <span id="achievements-count" class="text-indigo-600 font-mono">0/12</span>
+                <span class="text-slate-800 flex items-center gap-2"><img
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Flag_of_South_Korea.svg/255px-Flag_of_South_Korea.svg.png"
+                    class="w-4 h-3 shadow-sm rounded-sm" />
+                  Faker (T1)</span>
+                <span class="text-blue-600 font-mono">106ms</span>
               </div>
-              <div id="achievements-list" class="h-24 overflow-y-auto bg-white/50 rounded-lg p-3 border border-slate-200/50">
-                <div class="text-sm text-slate-500 text-center pt-6">획득한 업적이 없습니다</div>
+              <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                <div
+                  class="bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full w-[25%] group-hover:scale-x-105 origin-left transition-transform duration-500">
+                </div>
               </div>
             </div>
-            
-            <button id="view-achievements-btn" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold rounded-xl transition-all duration-300 shadow-md hover:shadow-lg">
-              <i class="fa-solid fa-eye mr-2"></i> 업적 전체 보기
+            <div class="group">
+              <div class="flex justify-between text-sm font-bold mb-2">
+                <span class="text-slate-800 flex items-center gap-2"><img
+                    src="https://upload.wikimedia.org/wikipedia/en/thumb/a/a4/Flag_of_the_United_States.svg/1200px-Flag_of_the_United_States.svg.png"
+                    class="w-4 h-3 shadow-sm rounded-sm" />
+                  TenZ (Valorant)</span>
+                <span class="text-red-500 font-mono">148ms</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                <div
+                  class="bg-gradient-to-r from-red-500 to-rose-600 h-3 rounded-full w-[35%] group-hover:scale-x-105 origin-left transition-transform duration-500">
+                </div>
+              </div>
+            </div>
+            <div class="group">
+              <div class="flex justify-between text-sm font-bold mb-2">
+                <span class="text-slate-500 flex items-center gap-2"><i class="fa-solid fa-user text-xs"></i> 일반인
+                  평균</span>
+                <span class="text-slate-500 font-mono">250ms</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                <div
+                  class="bg-slate-400 h-3 rounded-full w-[60%] group-hover:scale-x-105 origin-left transition-transform duration-500">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 bento-card p-6 md:p-8 bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-100">
+          <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600"><i
+                class="fa-solid fa-layer-group"></i></span>
+            다른 테스트 도전하기
+          </h3>
+          <div class="grid grid-cols-2 gap-4">
+            <a href="/sori-banungsokdo-test.html"
+              class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all border border-blue-100 group">
+              <div class="flex items-center gap-3 mb-2">
+                <i class="fa-solid fa-headphones text-xl text-rose-500 group-hover:scale-110 transition-transform"></i>
+                <span class="font-bold text-slate-800">청각 반응</span>
+              </div>
+              <p class="text-xs text-slate-500">
+                시각보다 청각이 더 빠르다는 사실을 아시나요?
+              </p>
+            </a>
+            <a href="/valorant-banungsokdo-test.html"
+              class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all border border-blue-100 group">
+              <div class="flex items-center gap-3 mb-2">
+                <i
+                  class="fa-solid fa-crosshairs text-xl text-emerald-500 group-hover:scale-110 transition-transform"></i>
+                <span class="font-bold text-slate-800">에임 반응</span>
+              </div>
+              <p class="text-xs text-slate-500">
+                발로란트/옵치 유저를 위한 정밀 에임 측정.
+              </p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white border-y border-slate-200 py-16">
+      <div class="container mx-auto px-4 max-w-5xl">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-black text-slate-900 mb-4">
+            반응속도에 대한 과학적 사실
+          </h2>
+          <p class="text-slate-500">
+            단순한 게임이 아닙니다. 당신의 신경계 성능을 측정합니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4 text-blue-600 text-2xl">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2">시각 정보 처리</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">
+              눈으로 빛을 감지하고 뇌가 명령을 내려 손가락을 움직이기까지 평균
+              0.25초가 걸립니다. 훈련을 통해 0.15초까지 단축 가능합니다.
+            </p>
+          </div>
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-purple-50 rounded-2xl flex items-center justify-center mx-auto mb-4 text-purple-600 text-2xl">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2">장비의 중요성</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">
+              144Hz 모니터는 60Hz보다 약 10~15ms의 반응 이득을 줍니다. 무선
+              마우스보다 유선 연결이 인풋렉 감소에 유리합니다.
+            </p>
+          </div>
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center mx-auto mb-4 text-emerald-600 text-2xl">
+              <i class="fa-solid fa-stopwatch"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2">나이와 반응속도</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">
+              반응속도는 24세 전후로 정점을 찍고 서서히 느려집니다. 하지만
+              꾸준한 FPS 게임과 훈련으로 노화를 늦출 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container mx-auto px-4 max-w-4xl py-16">
+      <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">
+        자주 묻는 질문
+      </h2>
+      <div class="space-y-4">
+        <details
+          class="group bg-white rounded-xl border border-slate-200 open:border-blue-200 overflow-hidden transition-all shadow-sm">
+          <summary
+            class="flex items-center justify-between p-5 cursor-pointer font-bold text-slate-700 hover:text-blue-600 group-open:bg-blue-50/50">
+            모바일과 PC 중 어디가 더 정확한가요?
+            <i class="fa-solid fa-chevron-down text-sm text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <div class="p-5 pt-2 text-sm text-slate-600 leading-relaxed bg-slate-50/50">
+            PC 환경이 더 정확합니다. 모바일 터치스크린은 하드웨어 특성상 약
+            20~50ms의 추가적인 입력 지연(Input Lag)이 발생할 수 있습니다.
+            정확한 측정을 위해서는 PC와 유선 마우스를 권장합니다.
+          </div>
+        </details>
+        <details
+          class="group bg-white rounded-xl border border-slate-200 open:border-blue-200 overflow-hidden transition-all shadow-sm">
+          <summary
+            class="flex items-center justify-between p-5 cursor-pointer font-bold text-slate-700 hover:text-blue-600 group-open:bg-blue-50/50">
+            프로게이머들의 평균 반응속도는 얼마인가요?
+            <i class="fa-solid fa-chevron-down text-sm text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <div class="p-5 pt-2 text-sm text-slate-600 leading-relaxed bg-slate-50/50">
+            FPS 프로게이머(CS:GO, 발로란트 등)의 평균 시각 반응속도는 약
+            150ms~180ms 사이입니다. 예측 샷이 아닌 순수 반응속도가 130ms
+            이하라면 상위 0.01%의 재능입니다.
+          </div>
+        </details>
+        <details
+          class="group bg-white rounded-xl border border-slate-200 open:border-blue-200 overflow-hidden transition-all shadow-sm">
+          <summary
+            class="flex items-center justify-between p-5 cursor-pointer font-bold text-slate-700 hover:text-blue-600 group-open:bg-blue-50/50">
+            반응속도를 빠르게 만드는 방법이 있나요?
+            <i class="fa-solid fa-chevron-down text-sm text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <div class="p-5 pt-2 text-sm text-slate-600 leading-relaxed bg-slate-50/50">
+            1. 충분한 수면과 카페인 섭취가 일시적인 도움을 줄 수 있습니다.<br />
+            2. 고주사율 모니터와 저지연 마우스를 사용하세요.<br />
+            3. 에임 트레이너 등을 통해 꾸준히 시각-운동 협응력을 훈련하세요.
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200">
+    <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+        <div class="space-y-4 col-span-2 md:col-span-1">
+          <a href="/" class="flex items-center gap-2 text-lg font-bold text-slate-900">
+            <div
+              class="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center text-white font-black text-lg font-mono">
+              <span>R</span>
+            </div>
+            반응속도 테스트
+          </a>
+          <p class="text-sm text-slate-500 leading-relaxed pr-4">
+            1ms 단위의 정확한 측정으로 당신의 순발력을 확인하고, 과학적 훈련
+            가이드를 통해 잠재력을 깨워보세요.
+          </p>
+        </div>
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider">
+            테스트 종류
+          </h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="/" class="text-slate-500 hover:text-blue-600 transition-colors">기본 테스트</a>
+            </li>
+            <li>
+              <a href="/valorant-banungsokdo-test.html"
+                class="text-slate-500 hover:text-blue-600 transition-colors">발로란트 테스트</a>
+            </li>
+            <li>
+              <a href="/pro-banungsokdo-test.html" class="text-slate-500 hover:text-blue-600 transition-colors">
+                프로게이머 반응속도 테스트
+              </a>
+            </li>
+            <li>
+              <a href="/sori-banungsokdo-test.html" class="text-slate-500 hover:text-blue-600 transition-colors">소리 반응
+                테스트</a>
+            </li>
+            <li>
+              <a href="/mobile-banungsokdo-test.html" class="text-slate-500 hover:text-blue-600 transition-colors">모바일
+                테스트</a>
+            </li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider">
+            리소스
+          </h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="/banungsokdo-hyanghang-guide.html"
+                class="text-slate-500 hover:text-blue-600 transition-colors">향상 가이드</a>
+            </li>
+            <li>
+              <a href="/test-jeonghwakseong-data.html" class="text-slate-500 hover:text-blue-600 transition-colors">테스트
+                정확성</a>
+            </li>
+            <li>
+              <a href="#" class="text-slate-500 hover:text-blue-600 transition-colors">개발자 블로그</a>
+            </li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider">
+            정책
+          </h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="/privacy.html" class="text-slate-500 hover:text-blue-600 transition-colors font-medium">개인정보
+                처리방침</a>
+            </li>
+            <li>
+              <a href="/terms.html" class="text-slate-500 hover:text-blue-600 transition-colors">서비스 이용약관</a>
+            </li>
+            <li>
+              <a href="/about.html" class="text-slate-500 hover:text-blue-600 transition-colors">회사 소개</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div
+        class="border-t border-slate-100 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+        <div class="flex flex-col md:flex-row gap-2 md:gap-6 text-center md:text-left">
+          <p>&copy; 2024 반응속도 테스트. All rights reserved.</p>
+          <p>
+            테스트 데이터는 로컬에 저장되며, 개인 정보는 수집하지 않습니다.
+          </p>
+        </div>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-slate-600 transition-colors"><span class="sr-only">Twitter</span><svg
+              class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84">
+              </path>
+            </svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div id="modal"
+    class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" id="modal-bg"></div>
+    <div
+      class="bg-white rounded-[2rem] p-8 max-w-sm w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300 relative z-10 text-center border border-white/20">
+      <div
+        class="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 bg-gradient-to-br from-yellow-300 to-orange-400 rounded-full flex items-center justify-center text-4xl text-white shadow-lg ring-4 ring-white">
+        <i class="fa-solid fa-trophy"></i>
+      </div>
+
+      <div class="mt-8">
+        <h2 class="text-2xl font-black text-slate-900 mb-1">테스트 완료!</h2>
+        <p class="text-slate-500 text-sm mb-6">당신의 최종 결과입니다</p>
+
+        <div class="bg-slate-50 rounded-2xl p-6 mb-6 border border-slate-100">
+          <div id="modal-result" class="text-6xl font-black text-slate-900 tracking-tight font-mono mb-2">
+            215<span class="text-2xl text-slate-400 ml-1">ms</span>
+          </div>
+          <div id="modal-tier"
+            class="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 font-bold rounded-full text-sm">
+            Diamond
+          </div>
+        </div>
+
+        <button id="modal-close"
+          class="w-full py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow-lg transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
+          <i class="fa-solid fa-rotate-right"></i> 다시 도전하기
+        </button>
+
+        <!-- 최근 기록 패널 -->
+        <div id="recent-records-panel"
+          class="mt-6 bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl p-6 text-white border border-slate-700">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold flex items-center gap-2">
+              <i class="fa-solid fa-clock-rotate-left text-cyan-400"></i> 최근 기록
+            </h3>
+            <button id="clear-records-btn"
+              class="text-xs bg-red-600 hover:bg-red-700 px-3 py-1 rounded-lg transition-colors">
+              기록 삭제
             </button>
           </div>
 
-          <div class="md:col-span-6 bento-card p-6 md:p-8">
-            <h3
-              class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2"
-            >
-              <span
-                class="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center text-purple-600"
-                ><i class="fa-solid fa-gamepad"></i
-              ></span>
-              프로게이머 비교
-            </h3>
-            <div class="space-y-6">
-              <div class="group">
-                <div class="flex justify-between text-sm font-bold mb-2">
-                  <span class="text-slate-800 flex items-center gap-2"
-                    ><img
-                      src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Flag_of_South_Korea.svg/255px-Flag_of_South_Korea.svg.png"
-                      class="w-4 h-3 shadow-sm rounded-sm"
-                    />
-                    Faker (T1)</span
-                  >
-                  <span class="text-blue-600 font-mono">106ms</span>
-                </div>
-                <div
-                  class="w-full bg-slate-100 rounded-full h-3 overflow-hidden"
-                >
-                  <div
-                    class="bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full w-[25%] group-hover:scale-x-105 origin-left transition-transform duration-500"
-                  ></div>
-                </div>
-              </div>
-              <div class="group">
-                <div class="flex justify-between text-sm font-bold mb-2">
-                  <span class="text-slate-800 flex items-center gap-2"
-                    ><img
-                      src="https://upload.wikimedia.org/wikipedia/en/thumb/a/a4/Flag_of_the_United_States.svg/1200px-Flag_of_the_United_States.svg.png"
-                      class="w-4 h-3 shadow-sm rounded-sm"
-                    />
-                    TenZ (Valorant)</span
-                  >
-                  <span class="text-red-500 font-mono">148ms</span>
-                </div>
-                <div
-                  class="w-full bg-slate-100 rounded-full h-3 overflow-hidden"
-                >
-                  <div
-                    class="bg-gradient-to-r from-red-500 to-rose-600 h-3 rounded-full w-[35%] group-hover:scale-x-105 origin-left transition-transform duration-500"
-                  ></div>
-                </div>
-              </div>
-              <div class="group">
-                <div class="flex justify-between text-sm font-bold mb-2">
-                  <span class="text-slate-500 flex items-center gap-2"
-                    ><i class="fa-solid fa-user text-xs"></i> 일반인 평균</span
-                  >
-                  <span class="text-slate-500 font-mono">250ms</span>
-                </div>
-                <div
-                  class="w-full bg-slate-100 rounded-full h-3 overflow-hidden"
-                >
-                  <div
-                    class="bg-slate-400 h-3 rounded-full w-[60%] group-hover:scale-x-105 origin-left transition-transform duration-500"
-                  ></div>
-                </div>
-              </div>
-            </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-slate-700">
+                  <th class="pb-2 text-left text-cyan-400">#</th>
+                  <th class="pb-2 text-left text-cyan-400">반응속도</th>
+                  <th class="pb-2 text-left text-cyan-400">날짜</th>
+                </tr>
+              </thead>
+              <tbody id="recent-records-table-body">
+                <tr>
+                  <td colspan="3" class="py-4 text-center text-slate-400">기록이 없습니다</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <div
-            class="md:col-span-6 bento-card p-6 md:p-8 bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-100"
-          >
-            <h3
-              class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2"
-            >
-              <span
-                class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600"
-                ><i class="fa-solid fa-layer-group"></i
-              ></span>
-              다른 테스트 도전하기
-            </h3>
-            <div class="grid grid-cols-2 gap-4">
-              <a
-                href="/sori-banungsokdo-test.html"
-                class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all border border-blue-100 group"
-              >
-                <div class="flex items-center gap-3 mb-2">
-                  <i
-                    class="fa-solid fa-headphones text-xl text-rose-500 group-hover:scale-110 transition-transform"
-                  ></i>
-                  <span class="font-bold text-slate-800">청각 반응</span>
-                </div>
-                <p class="text-xs text-slate-500">
-                  시각보다 청각이 더 빠르다는 사실을 아시나요?
-                </p>
-              </a>
-              <a
-                href="/valorant-banungsokdo-test.html"
-                class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all border border-blue-100 group"
-              >
-                <div class="flex items-center gap-3 mb-2">
-                  <i
-                    class="fa-solid fa-crosshairs text-xl text-emerald-500 group-hover:scale-110 transition-transform"
-                  ></i>
-                  <span class="font-bold text-slate-800">에임 반응</span>
-                </div>
-                <p class="text-xs text-slate-500">
-                  발로란트/옵치 유저를 위한 정밀 에임 측정.
-                </p>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="bg-white border-y border-slate-200 py-16">
-        <div class="container mx-auto px-4 max-w-5xl">
-          <div class="text-center mb-12">
-            <h2 class="text-3xl font-black text-slate-900 mb-4">
-              반응속도에 대한 과학적 사실
-            </h2>
-            <p class="text-slate-500">
-              단순한 게임이 아닙니다. 당신의 신경계 성능을 측정합니다.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="text-center">
-              <div
-                class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4 text-blue-600 text-2xl"
-              >
-                <i class="fa-solid fa-brain"></i>
-              </div>
-              <h3 class="font-bold text-lg mb-2">시각 정보 처리</h3>
-              <p class="text-sm text-slate-500 leading-relaxed">
-                눈으로 빛을 감지하고 뇌가 명령을 내려 손가락을 움직이기까지 평균
-                0.25초가 걸립니다. 훈련을 통해 0.15초까지 단축 가능합니다.
-              </p>
-            </div>
-            <div class="text-center">
-              <div
-                class="w-16 h-16 bg-purple-50 rounded-2xl flex items-center justify-center mx-auto mb-4 text-purple-600 text-2xl"
-              >
-                <i class="fa-solid fa-microchip"></i>
-              </div>
-              <h3 class="font-bold text-lg mb-2">장비의 중요성</h3>
-              <p class="text-sm text-slate-500 leading-relaxed">
-                144Hz 모니터는 60Hz보다 약 10~15ms의 반응 이득을 줍니다. 무선
-                마우스보다 유선 연결이 인풋렉 감소에 유리합니다.
-              </p>
-            </div>
-            <div class="text-center">
-              <div
-                class="w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center mx-auto mb-4 text-emerald-600 text-2xl"
-              >
-                <i class="fa-solid fa-stopwatch"></i>
-              </div>
-              <h3 class="font-bold text-lg mb-2">나이와 반응속도</h3>
-              <p class="text-sm text-slate-500 leading-relaxed">
-                반응속도는 24세 전후로 정점을 찍고 서서히 느려집니다. 하지만
-                꾸준한 FPS 게임과 훈련으로 노화를 늦출 수 있습니다.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="container mx-auto px-4 max-w-4xl py-16">
-        <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">
-          자주 묻는 질문
-        </h2>
-        <div class="space-y-4">
-          <details
-            class="group bg-white rounded-xl border border-slate-200 open:border-blue-200 overflow-hidden transition-all shadow-sm"
-          >
-            <summary
-              class="flex items-center justify-between p-5 cursor-pointer font-bold text-slate-700 hover:text-blue-600 group-open:bg-blue-50/50"
-            >
-              모바일과 PC 중 어디가 더 정확한가요?
-              <i
-                class="fa-solid fa-chevron-down text-sm text-slate-400 group-open:rotate-180 transition-transform"
-              ></i>
-            </summary>
-            <div
-              class="p-5 pt-2 text-sm text-slate-600 leading-relaxed bg-slate-50/50"
-            >
-              PC 환경이 더 정확합니다. 모바일 터치스크린은 하드웨어 특성상 약
-              20~50ms의 추가적인 입력 지연(Input Lag)이 발생할 수 있습니다.
-              정확한 측정을 위해서는 PC와 유선 마우스를 권장합니다.
-            </div>
-          </details>
-          <details
-            class="group bg-white rounded-xl border border-slate-200 open:border-blue-200 overflow-hidden transition-all shadow-sm"
-          >
-            <summary
-              class="flex items-center justify-between p-5 cursor-pointer font-bold text-slate-700 hover:text-blue-600 group-open:bg-blue-50/50"
-            >
-              프로게이머들의 평균 반응속도는 얼마인가요?
-              <i
-                class="fa-solid fa-chevron-down text-sm text-slate-400 group-open:rotate-180 transition-transform"
-              ></i>
-            </summary>
-            <div
-              class="p-5 pt-2 text-sm text-slate-600 leading-relaxed bg-slate-50/50"
-            >
-              FPS 프로게이머(CS:GO, 발로란트 등)의 평균 시각 반응속도는 약
-              150ms~180ms 사이입니다. 예측 샷이 아닌 순수 반응속도가 130ms
-              이하라면 상위 0.01%의 재능입니다.
-            </div>
-          </details>
-          <details
-            class="group bg-white rounded-xl border border-slate-200 open:border-blue-200 overflow-hidden transition-all shadow-sm"
-          >
-            <summary
-              class="flex items-center justify-between p-5 cursor-pointer font-bold text-slate-700 hover:text-blue-600 group-open:bg-blue-50/50"
-            >
-              반응속도를 빠르게 만드는 방법이 있나요?
-              <i
-                class="fa-solid fa-chevron-down text-sm text-slate-400 group-open:rotate-180 transition-transform"
-              ></i>
-            </summary>
-            <div
-              class="p-5 pt-2 text-sm text-slate-600 leading-relaxed bg-slate-50/50"
-            >
-              1. 충분한 수면과 카페인 섭취가 일시적인 도움을 줄 수 있습니다.<br />
-              2. 고주사율 모니터와 저지연 마우스를 사용하세요.<br />
-              3. 에임 트레이너 등을 통해 꾸준히 시각-운동 협응력을 훈련하세요.
-            </div>
-          </details>
-        </div>
-      </section>
-    </main>
-
-    <footer class="bg-white border-t border-slate-200">
-      <div
-        class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16"
-      >
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
-          <div class="space-y-4 col-span-2 md:col-span-1">
-            <a
-              href="/"
-              class="flex items-center gap-2 text-lg font-bold text-slate-900"
-            >
-              <div
-                class="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center text-white font-black text-lg font-mono"
-              >
-                <span>R</span>
-              </div>
-              반응속도 테스트
-            </a>
-            <p class="text-sm text-slate-500 leading-relaxed pr-4">
-              1ms 단위의 정확한 측정으로 당신의 순발력을 확인하고, 과학적 훈련
-              가이드를 통해 잠재력을 깨워보세요.
-            </p>
-          </div>
-          <div class="space-y-4">
-            <h4
-              class="text-sm font-bold text-slate-900 uppercase tracking-wider"
-            >
-              테스트 종류
+          <div class="mt-4">
+            <h4 class="font-medium mb-2 text-purple-400 flex items-center gap-2">
+              <i class="fa-solid fa-chart-line"></i> 향상 추이
             </h4>
-            <ul class="space-y-2 text-sm">
-              <li>
-                <a
-                  href="/"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >기본 테스트</a
-                >
-              </li>
-              <li>
-                <a
-                  href="/valorant-banungsokdo-test.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >발로란트 테스트</a
-                >
-              </li>
-              <li>
-                <a
-                  href="/pro-banungsokdo-test.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                >
-                  프로게이머 반응속도 테스트
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/sori-banungsokdo-test.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >소리 반응 테스트</a
-                >
-              </li>
-              <li>
-                <a
-                  href="/mobile-banungsokdo-test.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >모바일 테스트</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="space-y-4">
-            <h4
-              class="text-sm font-bold text-slate-900 uppercase tracking-wider"
-            >
-              리소스
-            </h4>
-            <ul class="space-y-2 text-sm">
-              <li>
-                <a
-                  href="/banungsokdo-hyanghang-guide.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >향상 가이드</a
-                >
-              </li>
-              <li>
-                <a
-                  href="/test-jeonghwakseong-data.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >테스트 정확성</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >개발자 블로그</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="space-y-4">
-            <h4
-              class="text-sm font-bold text-slate-900 uppercase tracking-wider"
-            >
-              정책
-            </h4>
-            <ul class="space-y-2 text-sm">
-              <li>
-                <a
-                  href="/privacy.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors font-medium"
-                  >개인정보 처리방침</a
-                >
-              </li>
-              <li>
-                <a
-                  href="/terms.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >서비스 이용약관</a
-                >
-              </li>
-              <li>
-                <a
-                  href="/about.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >회사 소개</a
-                >
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div
-          class="border-t border-slate-100 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400"
-        >
-          <div
-            class="flex flex-col md:flex-row gap-2 md:gap-6 text-center md:text-left"
-          >
-            <p>&copy; 2024 반응속도 테스트. All rights reserved.</p>
-            <p>
-              테스트 데이터는 로컬에 저장되며, 개인 정보는 수집하지 않습니다.
-            </p>
-          </div>
-          <div class="flex gap-4">
-            <a href="#" class="hover:text-slate-600 transition-colors"
-              ><span class="sr-only">Twitter</span
-              ><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"
-                ></path></svg
-            ></a>
-          </div>
-        </div>
-      </div>
-    </footer>
-    <div
-      id="modal"
-      class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300"
-    >
-      <div
-        class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
-        id="modal-bg"
-      ></div>
-      <div
-        class="bg-white rounded-[2rem] p-8 max-w-sm w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300 relative z-10 text-center border border-white/20"
-      >
-        <div
-          class="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 bg-gradient-to-br from-yellow-300 to-orange-400 rounded-full flex items-center justify-center text-4xl text-white shadow-lg ring-4 ring-white"
-        >
-          <i class="fa-solid fa-trophy"></i>
-        </div>
-
-        <div class="mt-8">
-          <h2 class="text-2xl font-black text-slate-900 mb-1">테스트 완료!</h2>
-          <p class="text-slate-500 text-sm mb-6">당신의 최종 결과입니다</p>
-
-          <div class="bg-slate-50 rounded-2xl p-6 mb-6 border border-slate-100">
-            <div
-              id="modal-result"
-              class="text-6xl font-black text-slate-900 tracking-tight font-mono mb-2"
-            >
-              215<span class="text-2xl text-slate-400 ml-1">ms</span>
-            </div>
-            <div
-              id="modal-tier"
-              class="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 font-bold rounded-full text-sm"
-            >
-              Diamond
-            </div>
-          </div>
-
-          <button
-            id="modal-close"
-            class="w-full py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow-lg transition-all hover:-translate-y-1 flex items-center justify-center gap-2"
-          >
-            <i class="fa-solid fa-rotate-right"></i> 다시 도전하기
-          </button>
-          
-          <!-- 최근 기록 패널 -->
-          <div id="recent-records-panel" class="mt-6 bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl p-6 text-white border border-slate-700">
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="text-lg font-bold flex items-center gap-2">
-                <i class="fa-solid fa-clock-rotate-left text-cyan-400"></i> 최근 기록
-              </h3>
-              <button id="clear-records-btn" class="text-xs bg-red-600 hover:bg-red-700 px-3 py-1 rounded-lg transition-colors">
-                기록 삭제
-              </button>
-            </div>
-            
-            <div class="overflow-x-auto">
-              <table class="w-full text-sm">
-                <thead>
-                  <tr class="border-b border-slate-700">
-                    <th class="pb-2 text-left text-cyan-400">#</th>
-                    <th class="pb-2 text-left text-cyan-400">반응속도</th>
-                    <th class="pb-2 text-left text-cyan-400">날짜</th>
-                  </tr>
-                </thead>
-                <tbody id="recent-records-table-body">
-                  <tr>
-                    <td colspan="3" class="py-4 text-center text-slate-400">기록이 없습니다</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            
-            <div class="mt-4">
-              <h4 class="font-medium mb-2 text-purple-400 flex items-center gap-2">
-                <i class="fa-solid fa-chart-line"></i> 향상 추이
-              </h4>
-              <div class="h-24">
-                <canvas id="progress-chart" width="400" height="96"></canvas>
-              </div>
+            <div class="h-24">
+              <canvas id="progress-chart" width="400" height="96"></canvas>
             </div>
           </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- 模块化系统脚本 -->
-    <script src="js/core/ModuleSystem.js"></script>
-    <script src="js/core/BaseModule.js"></script>
-    <script src="js/core/PrecisionTimer.js"></script>
-    <script src="js/models/UserModels.js"></script>
-    <script src="js/modules/AchievementManager.js"></script>
-    <script src="js/modules/LevelManager.js"></script>
-    <script src="js/modules/LeaderboardManager.js"></script>
-    <script src="js/modules/TrainingManager.js"></script>
-    <script src="js/modules/DataManager.js"></script>
-    <script src="js/modules/TestEngine.js"></script>
-    <script src="js/modules/RecentRecordsManager.js"></script>
-    <script src="js/modules/UIManager.js"></script>
-    <script src="js/app.js"></script>
+  <!-- 模块化系统脚本 -->
+  <script src="js/core/ModuleSystem.js"></script>
+  <script src="js/core/BaseModule.js"></script>
+  <script src="js/core/PrecisionTimer.js"></script>
+  <script src="js/models/UserModels.js"></script>
+  <script src="js/modules/AchievementManager.js"></script>
+  <script src="js/modules/LevelManager.js"></script>
+  <script src="js/modules/LeaderboardManager.js"></script>
+  <script src="js/modules/TrainingManager.js"></script>
+  <script src="js/modules/DataManager.js"></script>
+  <script src="js/modules/TestEngine.js"></script>
+  <script src="js/modules/RecentRecordsManager.js"></script>
+  <script src="js/modules/UIManager.js"></script>
+  <script src="js/app.js"></script>
 
-    <script>
-      // === 模块化系统初始化 ===
-      // 应用程序启动后的初始化逻辑
-      window.addEventListener('load', () => {
-        // 初始化高分显示
-        const localHighScore = localStorage.getItem("reactionHighScore");
-        const scoreDisplay = document.getElementById("high-score");
-        if (localHighScore && scoreDisplay) {
-          scoreDisplay.innerText = `${localHighScore}ms`;
-        }
+  <script>
+    // === 模块化系统初始化 ===
+    // 应用程序启动后的初始化逻辑
+    window.addEventListener('load', () => {
+      // 初始化高分显示
+      const localHighScore = localStorage.getItem("reactionHighScore");
+      const scoreDisplay = document.getElementById("high-score");
+      if (localHighScore && scoreDisplay) {
+        scoreDisplay.innerText = `${localHighScore}ms`;
+      }
 
-        // 移动端菜单
-        const btnMenu = document.getElementById("mobile-menu-button");
-        const menu = document.getElementById("mobile-menu");
-        if (btnMenu && menu) {
-          btnMenu.addEventListener("click", () => {
-            const isExpanded = btnMenu.getAttribute("aria-expanded") === "true";
-            btnMenu.setAttribute("aria-expanded", !isExpanded);
-            menu.classList.toggle("open");
-          });
-        }
-
-        // 等待模块系统初始化完成
-        if (window.moduleSystem) {
-          window.moduleSystem.getEventBus().on('app:ready', () => {
-            console.log('✅ 模块化系统已启动，新功能已激活');
-            
-            // 初始化游戏化功能面板
-            initializeGamificationPanel();
-          });
-        }
-      });
-
-      // === Chart.js 初始化 ===
-      const ctx = document.getElementById("distributionChart");
-      if (ctx) {
-        new Chart(ctx.getContext("2d"), {
-          type: "line",
-          data: {
-            labels: ["100", "150", "200", "250", "300", "350", "400", "500+"],
-            datasets: [
-              {
-                label: "사용자 분포 (%)",
-                data: [0.5, 5, 20, 45, 20, 7, 2, 0.5],
-                borderColor: "#3b82f6",
-                backgroundColor: (context) => {
-                  const ctx = context.chart.ctx;
-                  const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-                  gradient.addColorStop(0, "rgba(59, 130, 246, 0.2)");
-                  gradient.addColorStop(1, "rgba(59, 130, 246, 0)");
-                  return gradient;
-                },
-                borderWidth: 3,
-                fill: true,
-                tension: 0.4,
-                pointRadius: 0,
-                pointHoverRadius: 6,
-              },
-            ],
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                mode: "index",
-                intersect: false,
-                backgroundColor: "rgba(15, 23, 42, 0.9)",
-                titleFont: { family: "Pretendard" },
-                bodyFont: { family: "Pretendard" },
-              },
-            },
-            scales: {
-              y: { display: false },
-              x: {
-                grid: { display: false },
-                ticks: { font: { family: "Pretendard" } },
-              },
-            },
-            interaction: {
-              mode: "nearest",
-              axis: "x",
-              intersect: false,
-            },
-          },
+      // 移动端菜单
+      const btnMenu = document.getElementById("mobile-menu-button");
+      const menu = document.getElementById("mobile-menu");
+      if (btnMenu && menu) {
+        btnMenu.addEventListener("click", () => {
+          const isExpanded = btnMenu.getAttribute("aria-expanded") === "true";
+          btnMenu.setAttribute("aria-expanded", !isExpanded);
+          menu.classList.toggle("open");
         });
       }
 
-      // === Game Logic ===
-      const box = document.getElementById("reaction-box");
-      const boxBg = document.getElementById("box-bg");
-      const boxTitle = document.getElementById("box-title");
-      const boxSubtitle = document.getElementById("box-subtitle");
-      const boxIcon = document.getElementById("box-icon");
+      // 等待模块系统初始化完成
+      if (window.moduleSystem) {
+        window.moduleSystem.getEventBus().on('app:ready', () => {
+          console.log('✅ 模块化系统已启动，新功能已激活');
 
-      const statCurrent = document.getElementById("stat-current");
-      const statAvg = document.getElementById("stat-avg");
-      const statCountBadge = document.getElementById("stat-count-badge");
-      const btnRestart = document.getElementById("btn-restart");
-      const controlsContainer = document.getElementById("controls-container");
+          // 初始化游戏化功能面板
+          initializeGamificationPanel();
+        });
+      }
+    });
 
-      const modal = document.getElementById("modal");
-      const modalBg = document.getElementById("modal-bg");
-      const modalClose = document.getElementById("modal-close");
-      const modalResult = document.getElementById("modal-result");
-      const modalTier = document.getElementById("modal-tier");
-
-      let state = "idle"; // idle, waiting, ready, result
-      let startTime = 0;
-      let timeout = null;
-      let scores = [];
-      const MAX_ROUNDS = 5;
-
-      const STATES = {
-        idle: {
-          bg: "bg-slate-800",
-          title: "테스트 시작",
-          sub: "클릭하여 시작하세요",
-          icon: "fa-bolt",
-          iconColor: "text-blue-500",
+    // === Chart.js 初始化 ===
+    const ctx = document.getElementById("distributionChart");
+    if (ctx) {
+      new Chart(ctx.getContext("2d"), {
+        type: "line",
+        data: {
+          labels: ["100", "150", "200", "250", "300", "350", "400", "500+"],
+          datasets: [
+            {
+              label: "사용자 분포 (%)",
+              data: [0.5, 5, 20, 45, 20, 7, 2, 0.5],
+              borderColor: "#3b82f6",
+              backgroundColor: (context) => {
+                const ctx = context.chart.ctx;
+                const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+                gradient.addColorStop(0, "rgba(59, 130, 246, 0.2)");
+                gradient.addColorStop(1, "rgba(59, 130, 246, 0)");
+                return gradient;
+              },
+              borderWidth: 3,
+              fill: true,
+              tension: 0.4,
+              pointRadius: 0,
+              pointHoverRadius: 6,
+            },
+          ],
         },
-        waiting: {
-          bg: "bg-rose-500",
-          title: "기다리세요...",
-          sub: "초록색이 되면 클릭!",
-          icon: "fa-hand",
-          iconColor: "text-white",
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              mode: "index",
+              intersect: false,
+              backgroundColor: "rgba(15, 23, 42, 0.9)",
+              titleFont: { family: "Pretendard" },
+              bodyFont: { family: "Pretendard" },
+            },
+          },
+          scales: {
+            y: { display: false },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: "Pretendard" } },
+            },
+          },
+          interaction: {
+            mode: "nearest",
+            axis: "x",
+            intersect: false,
+          },
         },
-        ready: {
-          bg: "bg-emerald-500",
-          title: "지금 클릭!",
-          sub: "",
-          icon: "fa-pointer",
-          iconColor: "text-white",
-        },
-        early: {
-          bg: "bg-amber-500",
-          title: "너무 빨라요!",
-          sub: "다시 시도하려면 클릭",
-          icon: "fa-triangle-exclamation",
-          iconColor: "text-white",
-        },
-      };
+      });
+    }
 
-      function setUI(s) {
-        state = s;
-        const cfg = STATES[s];
+    // === Game Logic ===
+    const box = document.getElementById("reaction-box");
+    const boxBg = document.getElementById("box-bg");
+    const boxTitle = document.getElementById("box-title");
+    const boxSubtitle = document.getElementById("box-subtitle");
+    const boxIcon = document.getElementById("box-icon");
 
-        // Remove old BG classes
-        boxBg.className = `absolute inset-0 transition-colors duration-200 ${cfg.bg}`;
-        box.className = `game-container relative flex-grow w-full rounded-[1.5rem] overflow-hidden select-none flex flex-col items-center justify-center transition-all duration-300 ring-4 ring-transparent hover:ring-white/20 ${
-          s === "waiting" ? "waiting" : ""
+    const statCurrent = document.getElementById("stat-current");
+    const statAvg = document.getElementById("stat-avg");
+    const statCountBadge = document.getElementById("stat-count-badge");
+    const btnRestart = document.getElementById("btn-restart");
+    const controlsContainer = document.getElementById("controls-container");
+
+    const modal = document.getElementById("modal");
+    const modalBg = document.getElementById("modal-bg");
+    const modalClose = document.getElementById("modal-close");
+    const modalResult = document.getElementById("modal-result");
+    const modalTier = document.getElementById("modal-tier");
+
+    let state = "idle"; // idle, waiting, ready, result
+    let startTime = 0;
+    let timeout = null;
+    let scores = [];
+    const MAX_ROUNDS = 5;
+
+    const STATES = {
+      idle: {
+        bg: "bg-slate-800",
+        title: "테스트 시작",
+        sub: "클릭하여 시작하세요",
+        icon: "fa-bolt",
+        iconColor: "text-blue-500",
+      },
+      waiting: {
+        bg: "bg-rose-500",
+        title: "기다리세요...",
+        sub: "초록색이 되면 클릭!",
+        icon: "fa-hand",
+        iconColor: "text-white",
+      },
+      ready: {
+        bg: "bg-emerald-500",
+        title: "지금 클릭!",
+        sub: "",
+        icon: "fa-pointer",
+        iconColor: "text-white",
+      },
+      early: {
+        bg: "bg-amber-500",
+        title: "너무 빨라요!",
+        sub: "다시 시도하려면 클릭",
+        icon: "fa-triangle-exclamation",
+        iconColor: "text-white",
+      },
+    };
+
+    function setUI(s) {
+      state = s;
+      const cfg = STATES[s];
+
+      // Remove old BG classes
+      boxBg.className = `absolute inset-0 transition-colors duration-200 ${cfg.bg}`;
+      box.className = `game-container relative flex-grow w-full rounded-[1.5rem] overflow-hidden select-none flex flex-col items-center justify-center transition-all duration-300 ring-4 ring-transparent hover:ring-white/20 ${s === "waiting" ? "waiting" : ""
         }`;
 
-        boxTitle.innerText = cfg.title;
-        boxSubtitle.innerText = cfg.sub;
-        boxIcon.innerHTML = `<i class="fa-solid ${cfg.icon}"></i>`;
-        boxIcon.className = `text-6xl md:text-7xl mb-6 transition-colors duration-200 ${
-          cfg.iconColor
+      boxTitle.innerText = cfg.title;
+      boxSubtitle.innerText = cfg.sub;
+      boxIcon.innerHTML = `<i class="fa-solid ${cfg.icon}"></i>`;
+      boxIcon.className = `text-6xl md:text-7xl mb-6 transition-colors duration-200 ${cfg.iconColor
         } ${s === "idle" ? "animate-bounce-slight" : ""}`;
+    }
+
+    function updateStats() {
+      const avg = scores.length
+        ? Math.floor(scores.reduce((a, b) => a + b, 0) / scores.length)
+        : 0;
+      statCurrent.innerText = scores.length
+        ? `${scores[scores.length - 1]}ms`
+        : "-";
+      statAvg.innerText = avg ? `${avg}ms` : "-";
+      statCountBadge.innerText = `${MAX_ROUNDS - scores.length}회 남음`;
+
+      let tier = "Unranked";
+      if (avg > 0) {
+        if (avg <= 150) tier = "CHALLENGER";
+        else if (avg <= 200) tier = "GRANDMASTER";
+        else if (avg <= 250) tier = "DIAMOND";
+        else tier = "PLATINUM";
+      }
+      return { avg, tier };
+    }
+
+    function finishGame() {
+      const { avg, tier } = updateStats();
+
+      // Save High Score logic
+      const currentHigh = localStorage.getItem("reactionHighScore");
+      if (!currentHigh || avg < parseInt(currentHigh)) {
+        localStorage.setItem("reactionHighScore", avg);
+        scoreDisplay.innerText = `${avg}ms`;
+        // Add new record badge or animation here if desired
       }
 
-      function updateStats() {
-        const avg = scores.length
-          ? Math.floor(scores.reduce((a, b) => a + b, 0) / scores.length)
-          : 0;
-        statCurrent.innerText = scores.length
-          ? `${scores[scores.length - 1]}ms`
-          : "-";
-        statAvg.innerText = avg ? `${avg}ms` : "-";
-        statCountBadge.innerText = `${MAX_ROUNDS - scores.length}회 남음`;
+      modalResult.innerHTML = `${avg}<span class="text-2xl text-slate-400 ml-1">ms</span>`;
+      modalTier.innerText = tier;
 
-        let tier = "Unranked";
-        if (avg > 0) {
-          if (avg <= 150) tier = "CHALLENGER";
-          else if (avg <= 200) tier = "GRANDMASTER";
-          else if (avg <= 250) tier = "DIAMOND";
-          else tier = "PLATINUM";
-        }
-        return { avg, tier };
-      }
-
-      function finishGame() {
-        const { avg, tier } = updateStats();
-
-        // Save High Score logic
-        const currentHigh = localStorage.getItem("reactionHighScore");
-        if (!currentHigh || avg < parseInt(currentHigh)) {
-          localStorage.setItem("reactionHighScore", avg);
-          scoreDisplay.innerText = `${avg}ms`;
-          // Add new record badge or animation here if desired
-        }
-
-        modalResult.innerHTML = `${avg}<span class="text-2xl text-slate-400 ml-1">ms</span>`;
-        modalTier.innerText = tier;
-
-        // Tier Color Logic for Modal
-        modalTier.className = `inline-block px-4 py-1.5 font-bold rounded-full text-sm shadow-sm ${
-          tier === "CHALLENGER"
-            ? "bg-yellow-100 text-yellow-700"
-            : tier === "GRANDMASTER"
-            ? "bg-red-100 text-red-700"
-            : tier === "DIAMOND"
+      // Tier Color Logic for Modal
+      modalTier.className = `inline-block px-4 py-1.5 font-bold rounded-full text-sm shadow-sm ${tier === "CHALLENGER"
+        ? "bg-yellow-100 text-yellow-700"
+        : tier === "GRANDMASTER"
+          ? "bg-red-100 text-red-700"
+          : tier === "DIAMOND"
             ? "bg-purple-100 text-purple-700"
             : "bg-green-100 text-green-700"
         }`;
 
-        // Trigger test completed event for modules
-        if (window.moduleSystem && window.moduleSystem.getEventBus()) {
-          window.moduleSystem.getEventBus().emit('test:completed', {
-            average: avg,
-            tier: tier,
-            scores: [...scores],
-            timestamp: new Date().toISOString()
-          });
-        }
-
-        // Modal Open
-        modal.classList.remove("opacity-0", "pointer-events-none");
-        modal.querySelector("div.transform").classList.remove("scale-95");
-        modal.querySelector("div.transform").classList.add("scale-100");
-
-        controlsContainer.classList.remove("hidden");
+      // Trigger test completed event for modules
+      if (window.moduleSystem && window.moduleSystem.getEventBus()) {
+        window.moduleSystem.getEventBus().emit('test:completed', {
+          average: avg,
+          tier: tier,
+          scores: [...scores],
+          timestamp: new Date().toISOString()
+        });
       }
 
-      function reset() {
-        scores = [];
+      // Modal Open
+      modal.classList.remove("opacity-0", "pointer-events-none");
+      modal.querySelector("div.transform").classList.remove("scale-95");
+      modal.querySelector("div.transform").classList.add("scale-100");
+
+      controlsContainer.classList.remove("hidden");
+    }
+
+    function reset() {
+      scores = [];
+      updateStats();
+      setUI("idle");
+      statCountBadge.innerText = "Ready";
+      controlsContainer.classList.add("hidden");
+
+      // Modal Close
+      modal.classList.add("opacity-0", "pointer-events-none");
+      modal.querySelector("div.transform").classList.add("scale-95");
+      modal.querySelector("div.transform").classList.remove("scale-100");
+    }
+
+    function handleClick() {
+      if (state === "idle" || state === "result" || state === "early") {
+        if (scores.length >= MAX_ROUNDS) {
+          reset();
+        }
+
+        setUI("waiting");
+        const delay = Math.random() * 2000 + 1000; // 1s to 3s delay
+        timeout = setTimeout(() => {
+          setUI("ready");
+          startTime = Date.now();
+        }, delay);
+      } else if (state === "waiting") {
+        clearTimeout(timeout);
+        setUI("early");
+      } else if (state === "ready") {
+        const time = Date.now() - startTime;
+        scores.push(time);
         updateStats();
-        setUI("idle");
-        statCountBadge.innerText = "Ready";
-        controlsContainer.classList.add("hidden");
 
-        // Modal Close
-        modal.classList.add("opacity-0", "pointer-events-none");
-        modal.querySelector("div.transform").classList.add("scale-95");
-        modal.querySelector("div.transform").classList.remove("scale-100");
-      }
-
-      function handleClick() {
-        if (state === "idle" || state === "result" || state === "early") {
-          if (scores.length >= MAX_ROUNDS) {
-            reset();
-          }
-
-          setUI("waiting");
-          const delay = Math.random() * 2000 + 1000; // 1s to 3s delay
-          timeout = setTimeout(() => {
-            setUI("ready");
-            startTime = Date.now();
-          }, delay);
-        } else if (state === "waiting") {
-          clearTimeout(timeout);
-          setUI("early");
-        } else if (state === "ready") {
-          const time = Date.now() - startTime;
-          scores.push(time);
-          updateStats();
-
-          if (scores.length >= MAX_ROUNDS) {
-            finishGame();
-            state = "idle";
-            boxTitle.innerText = "완료!";
-            boxSubtitle.innerText = "결과 확인 중...";
-            boxIcon.innerHTML = '<i class="fa-solid fa-flag-checkered"></i>';
-          } else {
-            setUI("idle");
-            boxTitle.innerText = `${time}ms`;
-            boxSubtitle.innerText = "클릭하여 다음 라운드";
-            boxIcon.innerHTML = '<i class="fa-solid fa-clock"></i>';
-            boxIcon.className = "text-6xl md:text-7xl mb-6 text-white";
-          }
+        if (scores.length >= MAX_ROUNDS) {
+          finishGame();
+          state = "idle";
+          boxTitle.innerText = "완료!";
+          boxSubtitle.innerText = "결과 확인 중...";
+          boxIcon.innerHTML = '<i class="fa-solid fa-flag-checkered"></i>';
+        } else {
+          setUI("idle");
+          boxTitle.innerText = `${time}ms`;
+          boxSubtitle.innerText = "클릭하여 다음 라운드";
+          boxIcon.innerHTML = '<i class="fa-solid fa-clock"></i>';
+          boxIcon.className = "text-6xl md:text-7xl mb-6 text-white";
         }
       }
+    }
 
-      box.addEventListener("mousedown", handleClick);
-      box.addEventListener("touchstart", (e) => {
+    box.addEventListener("mousedown", handleClick);
+    box.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      handleClick();
+    });
+
+    // 키보드 지원 추가
+    box.addEventListener("keydown", (e) => {
+      if (e.code === "Space" || e.code === "Enter") {
         e.preventDefault();
         handleClick();
-      });
-      
-      // 키보드 지원 추가
-      box.addEventListener("keydown", (e) => {
-        if (e.code === "Space" || e.code === "Enter") {
-          e.preventDefault();
-          handleClick();
-        }
-      });
-      modalClose.addEventListener("click", reset);
-      modalBg.addEventListener("click", reset);
-      btnRestart.addEventListener("click", reset);
-      
+      }
+    });
+    modalClose.addEventListener("click", reset);
+    modalBg.addEventListener("click", reset);
+    btnRestart.addEventListener("click", reset);
 
 
-      // Mobile Menu
-      const btnMenu = document.getElementById("mobile-menu-button");
-      const menu = document.getElementById("mobile-menu");
-      btnMenu.addEventListener("click", () => {
-        const isExpanded = btnMenu.getAttribute("aria-expanded") === "true";
-        btnMenu.setAttribute("aria-expanded", !isExpanded);
-        menu.classList.toggle("open");
-      });
 
-      // === 模块化系统初始化 ===
-      // 等待应用程序初始化完成
-      window.addEventListener('load', () => {
-        if (window.moduleSystem) {
-          window.moduleSystem.getEventBus().on('app:ready', () => {
-            console.log('✅ 模块化系统已启动，原有功能保持兼容');
-            
-            // 初始化最近记录管理器
-            try {
-              const recentRecordsManager = window.moduleSystem.getModule('RecentRecordsManager');
-              if (recentRecordsManager) {
-                // 初始更新最近记录表和图表
-                recentRecordsManager.updateRecordsTable();
-                recentRecordsManager.updateProgressChart();
-                console.log('📊 최근 기록 기능 활성화');
-              }
-            } catch (error) {
-              console.error('최근 기록 기능 초기화 오류:', error);
+    // Mobile Menu
+    const btnMenu = document.getElementById("mobile-menu-button");
+    const menu = document.getElementById("mobile-menu");
+    btnMenu.addEventListener("click", () => {
+      const isExpanded = btnMenu.getAttribute("aria-expanded") === "true";
+      btnMenu.setAttribute("aria-expanded", !isExpanded);
+      menu.classList.toggle("open");
+    });
+
+    // === 模块化系统初始化 ===
+    // 等待应用程序初始化完成
+    window.addEventListener('load', () => {
+      if (window.moduleSystem) {
+        window.moduleSystem.getEventBus().on('app:ready', () => {
+          console.log('✅ 模块化系统已启动，原有功能保持兼容');
+
+          // 初始化最近记录管理器
+          try {
+            const recentRecordsManager = window.moduleSystem.getModule('RecentRecordsManager');
+            if (recentRecordsManager) {
+              // 初始更新最近记录表和图表
+              recentRecordsManager.updateRecordsTable();
+              recentRecordsManager.updateProgressChart();
+              console.log('📊 최근 기록 기능 활성화');
             }
-            
-            // 可以在这里添加新功能的初始化
-            // 例如：显示欢迎提示、检查新功能等
-            if (window.moduleSystem.getConfig().isFeatureEnabled('achievements')) {
-              console.log('🏆 成就系统已启用');
-            }
-          });
+          } catch (error) {
+            console.error('최근 기록 기능 초기화 오류:', error);
+          }
 
-          // 监听测试完成事件，展示新的结果界面
-          window.moduleSystem.getEventBus().on('test:completed', (results) => {
-            console.log('📊 测试完成，新的数据分析可用:', results);
-            
-            // 触发最近记录更新
-            try {
-              const recentRecordsManager = window.moduleSystem.getModule('RecentRecordsManager');
-              if (recentRecordsManager && results && results.average) {
-                recentRecordsManager.addRecord(results.average);
-              }
-            } catch (error) {
-              console.error('최근 기록 업데이트 오류:', error);
+          // 可以在这里添加新功能的初始化
+          // 例如：显示欢迎提示、检查新功能等
+          if (window.moduleSystem.getConfig().isFeatureEnabled('achievements')) {
+            console.log('🏆 成就系统已启用');
+          }
+        });
+
+        // 监听测试完成事件，展示新的结果界面
+        window.moduleSystem.getEventBus().on('test:completed', (results) => {
+          console.log('📊 测试完成，新的数据分析可用:', results);
+
+          // 触发最近记录更新
+          try {
+            const recentRecordsManager = window.moduleSystem.getModule('RecentRecordsManager');
+            if (recentRecordsManager && results && results.average) {
+              recentRecordsManager.addRecord(results.average);
             }
-          });
-        }
-      });
-      
-      // === 游戏化功能面板初始化 ===
-      function initializeGamificationPanel() {
-        try {
-          // 获取模块实例
-          const levelManager = window.moduleSystem.getModule('LevelManager');
-          const achievementManager = window.moduleSystem.getModule('AchievementManager');
-          const dataManager = window.moduleSystem.getModule('DataManager');
-          
-          // 更新用户等级信息
-          function updateUserLevelInfo() {
-            const userProfile = dataManager.getUserProfile();
-            const levelProgress = levelManager.getLevelProgress(userProfile.experience);
-            
-            document.getElementById('user-level').textContent = userProfile.level;
-            document.getElementById('user-exp').textContent = `${userProfile.experience} XP`;
-            
-            // 更新等级进度条
-            document.getElementById('level-progress-bar').style.width = `${levelProgress.progressPercentage}%`;
-            
-            // 更新成就信息
-            const achievementProgress = achievementManager.getAchievementProgress();
-            document.getElementById('achievements-count').textContent = 
-              `${achievementProgress.unlocked}/${achievementProgress.total}`;
-            
-            // 更新成就列表
-            const unlockedAchievements = achievementManager.getUnlockedAchievements();
-            const achievementsList = document.getElementById('achievements-list');
-            
-            if (unlockedAchievements.length > 0) {
-              achievementsList.innerHTML = '';
-              unlockedAchievements.forEach(achievement => {
-                const achievementEl = document.createElement('div');
-                achievementEl.className = 'flex items-center gap-2 p-2 hover:bg-indigo-50 rounded-lg';
-                achievementEl.innerHTML = `
+          } catch (error) {
+            console.error('최근 기록 업데이트 오류:', error);
+          }
+        });
+      }
+    });
+
+    // === 游戏化功能面板初始化 ===
+    function initializeGamificationPanel() {
+      try {
+        // 获取模块实例
+        const levelManager = window.moduleSystem.getModule('LevelManager');
+        const achievementManager = window.moduleSystem.getModule('AchievementManager');
+        const dataManager = window.moduleSystem.getModule('DataManager');
+
+        // 更新用户等级信息
+        function updateUserLevelInfo() {
+          const userProfile = dataManager.getUserProfile();
+          const levelProgress = levelManager.getLevelProgress(userProfile.experience);
+
+          document.getElementById('user-level').textContent = userProfile.level;
+          document.getElementById('user-exp').textContent = `${userProfile.experience} XP`;
+
+          // 更新等级进度条
+          document.getElementById('level-progress-bar').style.width = `${levelProgress.progressPercentage}%`;
+
+          // 更新成就信息
+          const achievementProgress = achievementManager.getAchievementProgress();
+          document.getElementById('achievements-count').textContent =
+            `${achievementProgress.unlocked}/${achievementProgress.total}`;
+
+          // 更新成就列表
+          const unlockedAchievements = achievementManager.getUnlockedAchievements();
+          const achievementsList = document.getElementById('achievements-list');
+
+          if (unlockedAchievements.length > 0) {
+            achievementsList.innerHTML = '';
+            unlockedAchievements.forEach(achievement => {
+              const achievementEl = document.createElement('div');
+              achievementEl.className = 'flex items-center gap-2 p-2 hover:bg-indigo-50 rounded-lg';
+              achievementEl.innerHTML = `
                   <i class="fa-solid fa-trophy text-yellow-500"></i>
                   <div>
                     <div class="font-medium text-slate-800">${achievement.name}</div>
                     <div class="text-xs text-slate-500">${achievement.description}</div>
                   </div>
                 `;
-                achievementsList.appendChild(achievementEl);
-              });
-            } else {
-              achievementsList.innerHTML = '<div class="text-sm text-slate-500 text-center pt-6">획득한 업적이 없습니다</div>';
-            }
+              achievementsList.appendChild(achievementEl);
+            });
+          } else {
+            achievementsList.innerHTML = '<div class="text-sm text-slate-500 text-center pt-6">획득한 업적이 없습니다</div>';
           }
-          
-          // 页面加载时更新信息
-          updateUserLevelInfo();
-          
-          // 监听成就解锁事件
-          window.moduleSystem.getEventBus().on('achievement:unlocked', () => {
-            setTimeout(updateUserLevelInfo, 1000); // 延迟更新，确保数据已保存
-          });
-          
-          // 监听等级提升事件
-          window.moduleSystem.getEventBus().on('level:upgraded', () => {
-            setTimeout(updateUserLevelInfo, 1000); // 延迟更新，确保数据已保存
-          });
-          
-          // 监听测试完成事件
-          window.moduleSystem.getEventBus().on('test:completed', () => {
-            setTimeout(updateUserLevelInfo, 1000); // 测试完成后更新信息
-          });
-          
-          // 绑定查看成就按钮事件
-          document.getElementById('view-achievements-btn').addEventListener('click', () => {
-            alert('업적 시스템은 현재 개발 중입니다. 곧 만나보실 수 있습니다!');
-          });
-          
-        } catch (error) {
-          console.error('게임화 패널 초기화 오류:', error);
+        }
+
+        // 页面加载时更新信息
+        updateUserLevelInfo();
+
+        // 监听成就解锁事件
+        window.moduleSystem.getEventBus().on('achievement:unlocked', () => {
+          setTimeout(updateUserLevelInfo, 1000); // 延迟更新，确保数据已保存
+        });
+
+        // 监听等级提升事件
+        window.moduleSystem.getEventBus().on('level:upgraded', () => {
+          setTimeout(updateUserLevelInfo, 1000); // 延迟更新，确保数据已保存
+        });
+
+        // 监听测试完成事件
+        window.moduleSystem.getEventBus().on('test:completed', () => {
+          setTimeout(updateUserLevelInfo, 1000); // 测试完成后更新信息
+        });
+
+        // 绑定查看成就按钮事件
+        document.getElementById('view-achievements-btn').addEventListener('click', () => {
+          alert('업적 시스템은 현재 개발 중입니다. 곧 만나보실 수 있습니다!');
+        });
+
+      } catch (error) {
+        console.error('게임화 패널 초기화 오류:', error);
+      }
+    }
+  </script>
+
+  <!-- Navigation Highlight Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // 현재 페이지 식별
+      const currentPage = getCurrentPage();
+
+      // 모든 네비게이션 링크 가져오기
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      // 각 링크에 대해 클릭 이벤트 및 현재 페이지 확인
+      navLinks.forEach(link => {
+        const linkPage = link.getAttribute('data-page');
+
+        // 현재 페이지와 일치하는 링크에 활성 클래스 추가
+        if (currentPage === linkPage) {
+          setActiveLink(link);
+        }
+
+        // 클릭 시 활성 링크 업데이트
+        link.addEventListener('click', function (e) {
+          // 잠시 후에 새 페이지에서 다시 활성화되도록 처리
+          setTimeout(() => {
+            updateActiveLink();
+          }, 100);
+        });
+      });
+
+      // 현재 페이지 식별 함수
+      function getCurrentPage() {
+        const path = window.location.pathname.toLowerCase();
+
+        if (path.includes('index') || path === '/' || path === '/index.html') {
+          return 'home';
+        } else if (path.includes('valorant')) {
+          return 'valorant';
+        } else if (path.includes('sori')) {
+          return 'sound';
+        } else if (path.includes('mobile')) {
+          return 'mobile';
+        } else if (path.includes('pro')) {
+          return 'pro';
+        } else if (path.includes('hyanghang')) {
+          return 'guide';
+        }
+
+        return 'home'; // 기본값
+      }
+
+      // 활성 링크 설정 함수
+      function setActiveLink(element) {
+        // 먼저 모든 링크에서 활성 클래스 제거
+        navLinks.forEach(link => {
+          link.classList.remove('text-blue-600', 'bg-blue-50', 'font-bold');
+          link.classList.add('text-slate-500');
+        });
+
+        // 지정된 요소에 활성 클래스 추가
+        element.classList.remove('text-slate-500');
+        element.classList.add('text-blue-600', 'bg-blue-50', 'font-bold');
+      }
+
+      // 활성 링크 업데이트 함수
+      function updateActiveLink() {
+        const currentPage = getCurrentPage();
+        const activeLink = document.querySelector(`[data-page="${currentPage}"]`);
+
+        if (activeLink) {
+          setActiveLink(activeLink);
         }
       }
-    </script>
-    
-    <!-- Navigation Highlight Script -->
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        // 현재 페이지 식별
-        const currentPage = getCurrentPage();
-        
-        // 모든 네비게이션 링크 가져오기
-        const navLinks = document.querySelectorAll('.nav-link');
-        
-        // 각 링크에 대해 클릭 이벤트 및 현재 페이지 확인
-        navLinks.forEach(link => {
-          const linkPage = link.getAttribute('data-page');
-          
-          // 현재 페이지와 일치하는 링크에 활성 클래스 추가
-          if (currentPage === linkPage) {
-            setActiveLink(link);
-          }
-          
-          // 클릭 시 활성 링크 업데이트
-          link.addEventListener('click', function(e) {
-            // 잠시 후에 새 페이지에서 다시 활성화되도록 처리
-            setTimeout(() => {
-              updateActiveLink();
-            }, 100);
-          });
-        });
-        
-        // 현재 페이지 식별 함수
-        function getCurrentPage() {
-          const path = window.location.pathname.toLowerCase();
-          
-          if (path.includes('index') || path === '/' || path === '/index.html') {
-            return 'home';
-          } else if (path.includes('valorant')) {
-            return 'valorant';
-          } else if (path.includes('sori')) {
-            return 'sound';
-          } else if (path.includes('mobile')) {
-            return 'mobile';
-          } else if (path.includes('pro')) {
-            return 'pro';
-          } else if (path.includes('hyanghang')) {
-            return 'guide';
-          }
-          
-          return 'home'; // 기본값
-        }
-        
-        // 활성 링크 설정 함수
-        function setActiveLink(element) {
-          // 먼저 모든 링크에서 활성 클래스 제거
-          navLinks.forEach(link => {
-            link.classList.remove('text-blue-600', 'bg-blue-50', 'font-bold');
-            link.classList.add('text-slate-500');
-          });
-          
-          // 지정된 요소에 활성 클래스 추가
-          element.classList.remove('text-slate-500');
-          element.classList.add('text-blue-600', 'bg-blue-50', 'font-bold');
-        }
-        
-        // 활성 링크 업데이트 함수
-        function updateActiveLink() {
-          const currentPage = getCurrentPage();
-          const activeLink = document.querySelector(`[data-page="${currentPage}"]`);
-          
-          if (activeLink) {
-            setActiveLink(activeLink);
-          }
-        }
-      });
-    </script>
-  </body>
+    });
+  </script>
+</body>
+
 </html>

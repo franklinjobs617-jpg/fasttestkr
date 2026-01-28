@@ -1,1084 +1,906 @@
 <!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-    />
-    <meta
-      name="description"
-      content="100% 모바일 최적화 반응속도 테스트! 터치 보정, 가로/세로 모드 지원, PC 데이터 연동, 회원가입 없이 기록 저장."
-    />
-    <title>모바일 반응속도 테스트 | 휴대폰으로 언제나 순발력 측정</title>
-    <link rel="canonical" href="mobile-banungsokdo-test.html" />
-    <script src="https://cdn.tailwindcss.com"></script>
 
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4059737187619820"
-      crossorigin="anonymous"
-    ></script>
-    <meta name="google-adsense-account" content="ca-pub-4059737187619820" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="100% 모바일 최적화 반응속도 테스트! 터치 보정, 가로/세로 모드 지원, PC 데이터 연동, 회원가입 없이 기록 저장." />
+  <title>모바일 반응속도 테스트 | 휴대폰으로 언제나 순발력 측정</title>
+  <link rel="canonical" href="mobile-banungsokdo-test.html" />
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <script type="text/javascript">
-      (function (c, l, a, r, i, t, y) {
-        c[a] =
-          c[a] ||
-          function () {
-            (c[a].q = c[a].q || []).push(arguments);
-          };
-        t = l.createElement(r);
-        t.async = 1;
-        t.src = "https://www.clarity.ms/tag/" + i;
-        y = l.getElementsByTagName(r)[0];
-        y.parentNode.insertBefore(t, y);
-      })(window, document, "clarity", "script", "ubx56eiglg");
-    </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4059737187619820"
+    crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4059737187619820" />
 
-    <link
-      rel="stylesheet"
-      as="style"
-      crossorigin
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css"
-    />
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] =
+        c[a] ||
+        function () {
+          (c[a].q = c[a].q || []).push(arguments);
+        };
+      t = l.createElement(r);
+      t.async = 1;
+      t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0];
+      y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "ubx56eiglg");
+  </script>
 
-    <style>
-      body {
-        font-family: "Pretendard Variable", Pretendard, -apple-system,
-          BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
-          "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic",
-          "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        scroll-behavior: smooth;
-        background-color: #f8fafc;
-        color: #334155;
-        /* 디지털 그리드 배경 (이스포츠 느낌) */
-        background-image: linear-gradient(
-            to right,
-            rgba(226, 232, 240, 0.5) 1px,
-            transparent 1px
-          ),
-          linear-gradient(
-            to bottom,
-            rgba(226, 232, 240, 0.5) 1px,
-            transparent 1px
-          );
-        background-size: 40px 40px;
-      }
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+  <script src="./js/header.js"></script>
 
-      /* K-Esports Neon Gradient */
-      .esports-gradient {
-        background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
-      }
-      .text-esports {
-        background: linear-gradient(135deg, #2563eb 0%, #d946ef 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system,
+        BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic",
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+      background-color: #f8fafc;
+      color: #334155;
+      /* 디지털 그리드 배경 (이스포츠 느낌) */
+      background-image: linear-gradient(to right,
+          rgba(226, 232, 240, 0.5) 1px,
+          transparent 1px),
+        linear-gradient(to bottom,
+          rgba(226, 232, 240, 0.5) 1px,
+          transparent 1px);
+      background-size: 40px 40px;
+    }
 
-      /* 모바일 메뉴 애니메이션 */
-      #mobile-menu {
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        max-height: 0;
-        opacity: 0;
-        overflow: hidden;
-      }
-      #mobile-menu.open {
-        max-height: 600px;
-        opacity: 1;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-      }
+    /* K-Esports Neon Gradient */
+    .esports-gradient {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    }
 
-      /* Test Area Transitions */
-      .test-area-transition {
-        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      }
+    .text-esports {
+      background: linear-gradient(135deg, #2563eb 0%, #d946ef 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-      .no-select {
-        -webkit-touch-callout: none;
-        -webkit-user-select: none;
-        -khtml-user-select: none;
-        -moz-user-select: none;
-        -ms-user-select: none;
-        user-select: none;
-        -webkit-tap-highlight-color: transparent;
-      }
+    /* 모바일 메뉴 애니메이션 */
+    #mobile-menu.open {
+      max-height: 800px;
+      opacity: 1;
+    }
 
-      /* Gaming Button Press Effect */
-      .btn-press:active {
-        transform: scale(0.96);
-      }
+    /* Test Area Transitions */
+    .test-area-transition {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-      /* Custom Scrollbar for Cards */
-      .horizontal-scroll {
-        -ms-overflow-style: none; /* IE and Edge */
-        scrollbar-width: none; /* Firefox */
-      }
-      .horizontal-scroll::-webkit-scrollbar {
-        display: none;
-      }
-    </style>
-  </head>
-  <body class="text-slate-700 antialiased leading-relaxed tracking-tight">
-    <header class="fixed w-full top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/80 transition-all duration-300">
-      <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-16">
-          <a href="/" class="group flex items-center gap-2.5">
-            <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
-              <span class="text-white font-bold text-lg leading-none">R</span>
-            </div>
-            <span class="text-lg font-bold text-slate-800 tracking-tight group-hover:text-blue-600 transition-colors">반응속도 테스트</span>
-          </a>
+    .no-select {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -khtml-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-          <nav class="hidden md:flex items-center space-x-1">
-            <a href="/" class="px-3 py-2 rounded-full text-sm font-bold text-blue-600 bg-blue-50">홈</a>
-            <a href="/valorant-banungsokdo-test.html" class="px-3 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all">발로란트</a>
-            <a href="/sori-banungsokdo-test.html" class="px-3 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all">소리</a>
-            <a href="/mobile-banungsokdo-test.html" class="px-3 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all">모바일</a>
-            <a href="/pro-banungsokdo-test.html" class="px-3 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all">프로게이머 반응속도 테스트</a>
-            <a href="/banungsokdo-hyanghang-guide.html" class="px-3 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all">향상 가이드</a>
-          </nav>
+    /* Gaming Button Press Effect */
+    .btn-press:active {
+      transform: scale(0.96);
+    }
 
-          <div class="hidden md:flex items-center gap-4">
-             <div class="flex items-center gap-2 text-xs font-medium text-slate-400 bg-slate-100 px-3 py-1.5 rounded-full">
-               <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-               <span>1,240명 측정 중</span>
-             </div>
+    /* Custom Scrollbar for Cards */
+    .horizontal-scroll {
+      -ms-overflow-style: none;
+      /* IE and Edge */
+      scrollbar-width: none;
+      /* Firefox */
+    }
+
+    .horizontal-scroll::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="text-slate-700 antialiased leading-relaxed tracking-tight">
+  <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200 shadow-sm">
+    <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-14">
+        <a href="./index.html" class="group flex items-center gap-2">
+          <div
+            class="w-7 h-7 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+            <span class="text-white font-bold text-sm leading-none">R</span>
           </div>
+          <span
+            class="text-base font-bold text-slate-800 tracking-tight group-hover:text-blue-600 transition-colors">반응속도
+            테스트</span>
+        </a>
 
-          <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors">
-            <i class="fa-solid fa-bars text-xl"></i>
+        <nav class="hidden md:flex items-center space-x-1 overflow-x-auto pb-1">
+          <a href="./index.html"
+            class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">홈</a>
+          <a href="./valorant-banungsokdo-test.html"
+            class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">발로란트</a>
+          <a href="./sori-banungsokdo-test.html"
+            class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">소리</a>
+          <a href="./mobile-banungsokdo-test.html"
+            class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">모바일</a>
+          <a href="./pro-banungsokdo-test.html"
+            class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">프로게이머</a>
+          <a href="./banungsokdo-hyanghang-guide.html"
+            class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">향상 가이드</a>
+          <a href="./user-guide.html"
+            class="nav-link px-3.5 py-2 rounded-full text-sm transition-all whitespace-nowrap">사용법</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-4">
+          <div class="flex items-center gap-2 text-xs font-medium text-slate-400 bg-slate-100 px-3 py-1.5 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+            <span>1,240명 측정 중</span>
+          </div>
+        </div>
+
+        <button id="mobile-menu-button"
+          class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" aria-label="모바일 메뉴 열기"
+          aria-expanded="false" aria-controls="mobile-menu">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-lg z-50">
+      <div class="px-4 pt-2 pb-6 space-y-1 max-h-[80vh] overflow-y-auto">
+        <a href="./index.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">홈</a>
+        <a href="./valorant-banungsokdo-test.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">발로란트 테스트</a>
+        <a href="./sori-banungsokdo-test.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">소리 반응 테스트</a>
+        <a href="./mobile-banungsokdo-test.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">모바일 테스트</a>
+        <a href="./pro-banungsokdo-test.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">프로게이머 테스트</a>
+        <a href="./banungsokdo-hyanghang-guide.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">향상 가이드</a>
+        <a href="./user-guide.html" class="nav-link block px-3 py-3.5 rounded-xl text-base">사용자 가이드</a>
+      </div>
+    </div>
+  </header>
+  <div class="pt-16"></div>
+
+  <main class="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 md:py-20">
+    <article
+      class="bg-white/90 backdrop-blur-sm rounded-[2.5rem] shadow-xl shadow-blue-100/50 p-6 md:p-12 border border-slate-200">
+      <header class="text-center mb-10 md:mb-14">
+        <div
+          class="inline-flex items-center gap-1.5 px-3 py-1 mb-6 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg shadow-slate-500/20">
+          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+          실시간 터치 보정 ON
+        </div>
+
+        <h1 class="text-3xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight leading-tight word-keep-all">
+          언제 어디서든, <br class="sm:hidden" />
+          <span class="text-esports">모바일 반응속도 테스트</span>
+        </h1>
+        <p class="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed word-keep-all">
+          지하철, 카페, 여행 중에도 — 당신의
+          <span class="font-bold text-slate-800">피지컬(Physical)</span>을
+          100% 최적화된 환경에서 측정하고 랭크를 확인하세요.
+        </p>
+      </header>
+
+      <section class="relative max-w-md mx-auto mb-20">
+        <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-full max-w-[90%] z-20">
+          <div
+            class="bg-slate-900/90 backdrop-blur text-white px-4 py-3 rounded-2xl shadow-lg flex items-center justify-center gap-3 text-sm font-medium animate-fade-in-down border border-slate-700">
+            <span class="animate-bounce">📱</span>
+            <span>터치 최적화 완료! 화면을 닦고 시작하세요.</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-100 rounded-[3rem] p-2 md:p-4 border border-slate-200 shadow-2xl shadow-blue-100">
+          <div class="bg-white rounded-[2.5rem] overflow-hidden border-4 border-slate-200 relative">
+            <div class="absolute top-0 w-full p-4 flex justify-between items-center z-20 pointer-events-none">
+              <button id="orientationToggle"
+                class="pointer-events-auto bg-white/80 backdrop-blur px-3 py-1.5 rounded-full shadow-sm border border-slate-200 text-slate-600 text-xs font-bold flex items-center gap-1.5 hover:bg-slate-100 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 1v4m0 0h-4m4 0l-5-5" />
+                </svg>
+                <span>화면 전환</span>
+              </button>
+              <div
+                class="bg-slate-900/10 backdrop-blur px-3 py-1 rounded-full text-xs font-mono font-bold text-slate-600">
+                Latency: Low
+              </div>
+            </div>
+
+            <div id="testArea"
+              class="test-area-transition w-full aspect-[3/4] flex flex-col items-center justify-center cursor-pointer select-none no-select relative active:scale-[0.99] transition-transform">
+              <div id="testInstruction" class="text-center px-6 pointer-events-none z-10">
+                <div
+                  class="w-20 h-20 bg-blue-50 rounded-3xl flex items-center justify-center mx-auto mb-6 text-4xl shadow-inner text-blue-500">
+                  👆
+                </div>
+                <h3 class="text-2xl font-black text-slate-800 mb-2">
+                  테스트 시작
+                </h3>
+                <p class="text-sm text-slate-400 font-medium">
+                  화면 아무 곳이나 터치하여 시작
+                </p>
+
+                <div id="startTestBtnContainer" class="mt-8">
+                  <button id="startTest"
+                    class="pointer-events-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-10 rounded-2xl shadow-lg shadow-blue-500/30 transition-all btn-press w-full">
+                    START
+                  </button>
+                </div>
+              </div>
+
+              <div id="liveResult" class="hidden text-center z-10 pointer-events-none">
+                <div class="text-7xl font-black text-white drop-shadow-lg font-mono tracking-tighter" id="roundTime">
+                  0ms
+                </div>
+                <p class="text-white/90 font-bold mt-4 animate-pulse">
+                  화면을 터치하여 계속
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 border-t border-slate-100 p-4 grid grid-cols-2 gap-4">
+              <div class="text-center">
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                  AVG. LATENCY
+                </p>
+                <p class="text-2xl font-black text-slate-800 font-mono" id="avgReactionTime">
+                  0<span class="text-xs text-slate-400 ml-1">ms</span>
+                </p>
+              </div>
+              <div class="text-center border-l border-slate-200">
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                  REMAINING
+                </p>
+                <p class="text-2xl font-black text-slate-800 font-mono" id="remainingRounds">
+                  5<span class="text-xs text-slate-400 ml-1">회</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-6">
+          <button id="resetTest"
+            class="hidden text-slate-400 hover:text-slate-600 text-sm font-medium underline underline-offset-4 decoration-slate-300">
+            기록 초기화 (Reset)
           </button>
         </div>
-      </div>
+      </section>
 
-      <div id="mobile-menu" class="md:hidden bg-white border-b border-slate-100 shadow-lg">
-        <div class="px-4 pt-2 pb-6 space-y-1">
-          <a href="/" class="block px-3 py-3 rounded-xl text-base font-semibold text-blue-600 bg-blue-50">홈</a>
-          <a href="/valorant-banungsokdo-test.html" class="block px-3 py-3 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50">발로란트 테스트</a>
-          <a href="/sori-banungsokdo-test.html" class="block px-3 py-3 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50">소리 반응 테스트</a>
-          <a href="/mobile-banungsokdo-test.html" class="block px-3 py-3 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50">모바일 테스트</a>
-          <a href="/pro-banungsokdo-test.html" class="px-3 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all">프로게이머 반응속도 테스트</a>
-          <a href="/banungsokdo-hyanghang-guide.html" class="block px-3 py-3 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50">향상 가이드</a>
-        </div>
-      </div>
-    </header>
-    <div class="pt-16"></div>
-
-    <main
-      class="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 md:py-20"
-    >
-      <article
-        class="bg-white/90 backdrop-blur-sm rounded-[2.5rem] shadow-xl shadow-blue-100/50 p-6 md:p-12 border border-slate-200"
-      >
-        <header class="text-center mb-10 md:mb-14">
-          <div
-            class="inline-flex items-center gap-1.5 px-3 py-1 mb-6 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg shadow-slate-500/20"
-          >
-            <span
-              class="w-2 h-2 rounded-full bg-green-400 animate-pulse"
-            ></span>
-            실시간 터치 보정 ON
+      <div class="prose prose-lg max-w-none text-slate-600">
+        <section class="mb-20">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-1.5 h-8 bg-blue-600 rounded-full"></div>
+            <h2 class="text-2xl md:text-3xl font-black text-slate-900 m-0">
+              100% 모바일 최적화
+            </h2>
           </div>
 
-          <h1
-            class="text-3xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight leading-tight word-keep-all"
-          >
-            언제 어디서든, <br class="sm:hidden" />
-            <span class="text-esports">모바일 반응속도 테스트</span>
-          </h1>
-          <p
-            class="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed word-keep-all"
-          >
-            지하철, 카페, 여행 중에도 — 당신의
-            <span class="font-bold text-slate-800">피지컬(Physical)</span>을
-            100% 최적화된 환경에서 측정하고 랭크를 확인하세요.
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose">
+            <div
+              class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex items-start gap-4 hover:bg-white hover:shadow-lg transition-all duration-300">
+              <div
+                class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm border border-slate-100 shrink-0">
+                ✅
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-lg mb-1">
+                  터치 지연 자동 보정
+                </h4>
+                <p class="text-sm text-slate-500 leading-snug break-keep">
+                  기기별 터치 감도(Touch Latency)를 감지하여 0.001초 단위까지
+                  정확하게 보정합니다.
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex items-start gap-4 hover:bg-white hover:shadow-lg transition-all duration-300">
+              <div
+                class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm border border-slate-100 shrink-0">
+                🎮
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-lg mb-1">
+                  가로/세로 모드 지원
+                </h4>
+                <p class="text-sm text-slate-500 leading-snug break-keep">
+                  FPS 게임처럼 가로로, 혹은 웹서핑처럼 세로로. 원하는 그립으로
+                  테스트하세요.
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex items-start gap-4 hover:bg-white hover:shadow-lg transition-all duration-300">
+              <div
+                class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm border border-slate-100 shrink-0">
+                ☁️
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-lg mb-1">
+                  PC-모바일 데이터 연동
+                </h4>
+                <p class="text-sm text-slate-500 leading-snug break-keep">
+                  고유 ID만 있으면 PC방에서도 내 폰의 기록을 이어서 관리할 수
+                  있습니다.
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex items-start gap-4 hover:bg-white hover:shadow-lg transition-all duration-300">
+              <div
+                class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm border border-slate-100 shrink-0">
+                🚫
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-lg mb-1">
+                  무광고 · 100% 무료
+                </h4>
+                <p class="text-sm text-slate-500 leading-snug break-keep">
+                  집중을 방해하는 팝업 광고 제로. 오직 당신의 반응속도
+                  향상에만 집중하세요.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="my-12">
+            <div class="rounded-3xl overflow-hidden shadow-2xl border border-slate-200 relative group">
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-6">
+                <span class="text-white font-bold bg-black/50 px-4 py-2 rounded-full backdrop-blur-sm">인터페이스 미리보기</span>
+              </div>
+              <img src="./image/mobile-touch-calibration-process.webp" alt="모바일 반응속도 테스트 인터페이스"
+                class="w-full h-auto transform group-hover:scale-105 transition-transform duration-700 ease-out" />
+            </div>
+          </figure>
+        </section>
+
+        <section class="mb-20">
+          <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-6">
+            모바일 기기별 정확도
+          </h2>
+          <p class="mb-8 text-slate-500 break-keep">
+            최신 플래그십부터 보급형 모델까지, 대부분의 환경에서 95% 이상의
+            신뢰도를 확보했습니다.
           </p>
-        </header>
+          <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm not-prose">
+            <img src="./image/mobile-device-compatibility-chart.webp" alt="기기별 정확도 차트"
+              class="w-full h-auto rounded-xl" />
 
-        <section class="relative max-w-md mx-auto mb-20">
-          <div
-            class="absolute -top-6 left-1/2 -translate-x-1/2 w-full max-w-[90%] z-20"
-          >
-            <div
-              class="bg-slate-900/90 backdrop-blur text-white px-4 py-3 rounded-2xl shadow-lg flex items-center justify-center gap-3 text-sm font-medium animate-fade-in-down border border-slate-700"
-            >
-              <span class="animate-bounce">📱</span>
-              <span>터치 최적화 완료! 화면을 닦고 시작하세요.</span>
-            </div>
-          </div>
-
-          <div
-            class="bg-slate-100 rounded-[3rem] p-2 md:p-4 border border-slate-200 shadow-2xl shadow-blue-100"
-          >
-            <div
-              class="bg-white rounded-[2.5rem] overflow-hidden border-4 border-slate-200 relative"
-            >
-              <div
-                class="absolute top-0 w-full p-4 flex justify-between items-center z-20 pointer-events-none"
-              >
-                <button
-                  id="orientationToggle"
-                  class="pointer-events-auto bg-white/80 backdrop-blur px-3 py-1.5 rounded-full shadow-sm border border-slate-200 text-slate-600 text-xs font-bold flex items-center gap-1.5 hover:bg-slate-100 transition-colors"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-4 w-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 1v4m0 0h-4m4 0l-5-5"
-                    />
-                  </svg>
-                  <span>화면 전환</span>
-                </button>
-                <div
-                  class="bg-slate-900/10 backdrop-blur px-3 py-1 rounded-full text-xs font-mono font-bold text-slate-600"
-                >
-                  Latency: Low
-                </div>
+            <div class="mt-8 space-y-4">
+              <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                <span class="text-blue-600 text-xl">💡</span> 기기별 꿀팁
+                (Tip)
+              </h3>
+              <div class="bg-slate-50 p-4 rounded-2xl text-sm text-slate-600 border border-slate-100">
+                <span class="font-bold text-slate-900 block mb-1">🍎 iOS (아이폰/아이패드)</span>
+                설정 > 손쉬운 사용 > 터치 > 터치 조절 Off 권장
               </div>
-
-              <div
-                id="testArea"
-                class="test-area-transition w-full aspect-[3/4] flex flex-col items-center justify-center cursor-pointer select-none no-select relative active:scale-[0.99] transition-transform"
-              >
-                <div
-                  id="testInstruction"
-                  class="text-center px-6 pointer-events-none z-10"
-                >
-                  <div
-                    class="w-20 h-20 bg-blue-50 rounded-3xl flex items-center justify-center mx-auto mb-6 text-4xl shadow-inner text-blue-500"
-                  >
-                    👆
-                  </div>
-                  <h3 class="text-2xl font-black text-slate-800 mb-2">
-                    테스트 시작
-                  </h3>
-                  <p class="text-sm text-slate-400 font-medium">
-                    화면 아무 곳이나 터치하여 시작
-                  </p>
-
-                  <div id="startTestBtnContainer" class="mt-8">
-                    <button
-                      id="startTest"
-                      class="pointer-events-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-10 rounded-2xl shadow-lg shadow-blue-500/30 transition-all btn-press w-full"
-                    >
-                      START
-                    </button>
-                  </div>
-                </div>
-
-                <div
-                  id="liveResult"
-                  class="hidden text-center z-10 pointer-events-none"
-                >
-                  <div
-                    class="text-7xl font-black text-white drop-shadow-lg font-mono tracking-tighter"
-                    id="roundTime"
-                  >
-                    0ms
-                  </div>
-                  <p class="text-white/90 font-bold mt-4 animate-pulse">
-                    화면을 터치하여 계속
-                  </p>
-                </div>
-              </div>
-
-              <div
-                class="bg-slate-50 border-t border-slate-100 p-4 grid grid-cols-2 gap-4"
-              >
-                <div class="text-center">
-                  <p
-                    class="text-[10px] font-bold text-slate-400 uppercase tracking-wider"
-                  >
-                    AVG. LATENCY
-                  </p>
-                  <p
-                    class="text-2xl font-black text-slate-800 font-mono"
-                    id="avgReactionTime"
-                  >
-                    0<span class="text-xs text-slate-400 ml-1">ms</span>
-                  </p>
-                </div>
-                <div class="text-center border-l border-slate-200">
-                  <p
-                    class="text-[10px] font-bold text-slate-400 uppercase tracking-wider"
-                  >
-                    REMAINING
-                  </p>
-                  <p
-                    class="text-2xl font-black text-slate-800 font-mono"
-                    id="remainingRounds"
-                  >
-                    5<span class="text-xs text-slate-400 ml-1">회</span>
-                  </p>
-                </div>
+              <div class="bg-slate-50 p-4 rounded-2xl text-sm text-slate-600 border border-slate-100">
+                <span class="font-bold text-slate-900 block mb-1">🤖 Android (갤럭시 등)</span>
+                설정 > 디스플레이 > '터치 민감도' 켜기 (보호필름 부착 시)
               </div>
             </div>
-          </div>
-
-          <div class="text-center mt-6">
-            <button
-              id="resetTest"
-              class="hidden text-slate-400 hover:text-slate-600 text-sm font-medium underline underline-offset-4 decoration-slate-300"
-            >
-              기록 초기화 (Reset)
-            </button>
           </div>
         </section>
 
-        <div class="prose prose-lg max-w-none text-slate-600">
-          <section class="mb-20">
-            <div class="flex items-center gap-3 mb-8">
-              <div class="w-1.5 h-8 bg-blue-600 rounded-full"></div>
-              <h2 class="text-2xl md:text-3xl font-black text-slate-900 m-0">
-                100% 모바일 최적화
-              </h2>
+        <section class="mb-20">
+          <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-8">
+            전문가 Q&A
+          </h2>
+          <div class="bg-slate-50 p-8 rounded-[2.5rem] not-prose border border-slate-200">
+            <div class="flex items-center gap-4 mb-8">
+              <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-purple-500 to-blue-500 p-1">
+                <img src="https://via.placeholder.com/100x100.png?text=UX" alt="이수민 전문가"
+                  class="w-full h-full rounded-full bg-white object-cover border-2 border-white" />
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-lg">
+                  이수민 UX 연구원
+                </h4>
+                <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-md">터치 반응 최적화 전문가</span>
+              </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose">
-              <div
-                class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex items-start gap-4 hover:bg-white hover:shadow-lg transition-all duration-300"
-              >
+            <div class="space-y-6">
+              <div>
                 <div
-                  class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm border border-slate-100 shrink-0"
-                >
-                  ✅
+                  class="bg-white p-4 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 inline-block max-w-[90%] mb-2">
+                  <span class="text-blue-600 font-bold mr-1">Q.</span>
+                  <span class="font-bold text-slate-800">모바일 터치 지연(Input Lag)이 결과에 영향을 주나요?</span>
                 </div>
-                <div>
-                  <h4 class="font-bold text-slate-900 text-lg mb-1">
-                    터치 지연 자동 보정
-                  </h4>
-                  <p class="text-sm text-slate-500 leading-snug break-keep">
-                    기기별 터치 감도(Touch Latency)를 감지하여 0.001초 단위까지
-                    정확하게 보정합니다.
-                  </p>
+                <div
+                  class="bg-blue-600 p-4 rounded-2xl rounded-tr-none shadow-sm text-white inline-block max-w-[90%] ml-auto float-right text-sm leading-relaxed">
+                  네, 맞습니다. 기기 성능과 주사율(Hz)에 따라 미세한 차이가
+                  발생합니다. 저희 테스트는 이를 자동으로 감지해 보정하므로
+                  <span class="font-bold text-yellow-300 underline">순수한 반응속도</span>만 측정할 수 있습니다.
                 </div>
+                <div class="clear-both"></div>
               </div>
-              <div
-                class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex items-start gap-4 hover:bg-white hover:shadow-lg transition-all duration-300"
-              >
+              <div>
                 <div
-                  class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm border border-slate-100 shrink-0"
-                >
+                  class="bg-white p-4 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 inline-block max-w-[90%] mb-2">
+                  <span class="text-blue-600 font-bold mr-1">Q.</span>
+                  <span class="font-bold text-slate-800">이 테스트의 보정 기능은 믿을만한가요?</span>
+                </div>
+                <div
+                  class="bg-blue-600 p-4 rounded-2xl rounded-tr-none shadow-sm text-white inline-block max-w-[90%] ml-auto float-right text-sm leading-relaxed">
+                  물론입니다. 기기별 센서 민감도 편차를 실시간으로 조정하는
+                  알고리즘이 적용되어 있어, 객관적인 티어 측정이 가능합니다.
+                </div>
+                <div class="clear-both"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-20">
+          <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-6">
+            명예의 전당 (User Reviews)
+          </h2>
+          <div class="overflow-x-auto horizontal-scroll flex gap-4 pb-4 not-prose snap-x">
+            <div class="min-w-[280px] bg-white p-6 rounded-3xl border border-slate-200 shadow-sm snap-center">
+              <div class="flex items-center gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-600">
                   🎮
                 </div>
                 <div>
-                  <h4 class="font-bold text-slate-900 text-lg mb-1">
-                    가로/세로 모드 지원
-                  </h4>
-                  <p class="text-sm text-slate-500 leading-snug break-keep">
-                    FPS 게임처럼 가로로, 혹은 웹서핑처럼 세로로. 원하는 그립으로
-                    테스트하세요.
+                  <p class="font-bold text-slate-900 text-sm">
+                    김영재 (게이머)
+                  </p>
+                  <p class="text-xs text-blue-500 font-bold">
+                    Latency: 175ms
                   </p>
                 </div>
               </div>
-              <div
-                class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex items-start gap-4 hover:bg-white hover:shadow-lg transition-all duration-300"
-              >
+              <p class="text-sm text-slate-600 leading-relaxed">
+                "가로 모드 지원이 신의 한 수! 발로란트 하기 전에 손풀기로
+                딱입니다."
+              </p>
+            </div>
+            <div class="min-w-[280px] bg-white p-6 rounded-3xl border border-slate-200 shadow-sm snap-center">
+              <div class="flex items-center gap-3 mb-4">
                 <div
-                  class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm border border-slate-100 shrink-0"
-                >
-                  ☁️
+                  class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-600">
+                  💼
                 </div>
                 <div>
-                  <h4 class="font-bold text-slate-900 text-lg mb-1">
-                    PC-모바일 데이터 연동
-                  </h4>
-                  <p class="text-sm text-slate-500 leading-snug break-keep">
-                    고유 ID만 있으면 PC방에서도 내 폰의 기록을 이어서 관리할 수
-                    있습니다.
+                  <p class="font-bold text-slate-900 text-sm">
+                    박민주 (직장인)
+                  </p>
+                  <p class="text-xs text-green-500 font-bold">
+                    Latency: 220ms
                   </p>
                 </div>
               </div>
-              <div
-                class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex items-start gap-4 hover:bg-white hover:shadow-lg transition-all duration-300"
-              >
+              <p class="text-sm text-slate-600 leading-relaxed">
+                "로그인 없이 바로 기록돼서 출퇴근길에 부담 없이 해요. UI가
+                깔끔해요."
+              </p>
+            </div>
+            <div class="min-w-[280px] bg-white p-6 rounded-3xl border border-slate-200 shadow-sm snap-center">
+              <div class="flex items-center gap-3 mb-4">
                 <div
-                  class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm border border-slate-100 shrink-0"
-                >
-                  🚫
+                  class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-600">
+                  🚀
                 </div>
                 <div>
-                  <h4 class="font-bold text-slate-900 text-lg mb-1">
-                    무광고 · 100% 무료
-                  </h4>
-                  <p class="text-sm text-slate-500 leading-snug break-keep">
-                    집중을 방해하는 팝업 광고 제로. 오직 당신의 반응속도
-                    향상에만 집중하세요.
+                  <p class="font-bold text-slate-900 text-sm">
+                    이종호 (사업가)
+                  </p>
+                  <p class="text-xs text-purple-500 font-bold">
+                    Latency: 250ms
                   </p>
                 </div>
               </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                "나이 들어서 느려진 줄 알았는데, 3주 훈련하고 30ms 줄였습니다.
+                광고 없어서 굿!"
+              </p>
             </div>
+          </div>
+        </section>
 
-            <figure class="my-12">
-              <div
-                class="rounded-3xl overflow-hidden shadow-2xl border border-slate-200 relative group"
-              >
-                <div
-                  class="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-6"
-                >
-                  <span
-                    class="text-white font-bold bg-black/50 px-4 py-2 rounded-full backdrop-blur-sm"
-                    >인터페이스 미리보기</span
-                  >
-                </div>
-                <img
-                  src="./image/mobile-touch-calibration-process.webp"
-                  alt="모바일 반응속도 테스트 인터페이스"
-                  class="w-full h-auto transform group-hover:scale-105 transition-transform duration-700 ease-out"
-                />
-              </div>
-            </figure>
-          </section>
+        <section>
+          <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-6">
+            왜 이 테스트인가요?
+          </h2>
+          <div class="overflow-hidden rounded-3xl border border-slate-200 shadow-lg not-prose">
+            <table class="w-full text-left border-collapse bg-white">
+              <thead class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="p-4 font-bold">플랫폼</th>
+                  <th class="p-4 font-bold text-center">보정</th>
+                  <th class="p-4 font-bold text-center">회전</th>
+                  <th class="p-4 font-bold text-center">광고</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+                <tr class="bg-blue-50/50">
+                  <td class="p-4 font-bold text-blue-700">본 사이트</td>
+                  <td class="p-4 text-center font-bold text-blue-600">O</td>
+                  <td class="p-4 text-center font-bold text-blue-600">O</td>
+                  <td class="p-4 text-center font-bold text-blue-600">X</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-medium text-slate-600">일반 앱</td>
+                  <td class="p-4 text-center text-slate-400">X</td>
+                  <td class="p-4 text-center text-slate-400">△</td>
+                  <td class="p-4 text-center text-red-500 font-bold">많음</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-medium text-slate-600">게임 내장</td>
+                  <td class="p-4 text-center text-slate-400">△</td>
+                  <td class="p-4 text-center text-slate-400">가로만</td>
+                  <td class="p-4 text-center text-slate-400">△</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
 
-          <section class="mb-20">
-            <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-6">
-              모바일 기기별 정확도
-            </h2>
-            <p class="mb-8 text-slate-500 break-keep">
-              최신 플래그십부터 보급형 모델까지, 대부분의 환경에서 95% 이상의
-              신뢰도를 확보했습니다.
-            </p>
+  <footer class="bg-white border-t border-slate-200">
+    <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+        <div class="space-y-4 col-span-2 md:col-span-1">
+          <a href="/" class="flex items-center gap-2 text-lg font-bold text-slate-900">
             <div
-              class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm not-prose"
-            >
-              <img
-                src="./image/mobile-device-compatibility-chart.webp"
-                alt="기기별 정확도 차트"
-                class="w-full h-auto rounded-xl"
-              />
-
-              <div class="mt-8 space-y-4">
-                <h3 class="font-bold text-slate-900 flex items-center gap-2">
-                  <span class="text-blue-600 text-xl">💡</span> 기기별 꿀팁
-                  (Tip)
-                </h3>
-                <div
-                  class="bg-slate-50 p-4 rounded-2xl text-sm text-slate-600 border border-slate-100"
-                >
-                  <span class="font-bold text-slate-900 block mb-1"
-                    >🍎 iOS (아이폰/아이패드)</span
-                  >
-                  설정 > 손쉬운 사용 > 터치 > 터치 조절 Off 권장
-                </div>
-                <div
-                  class="bg-slate-50 p-4 rounded-2xl text-sm text-slate-600 border border-slate-100"
-                >
-                  <span class="font-bold text-slate-900 block mb-1"
-                    >🤖 Android (갤럭시 등)</span
-                  >
-                  설정 > 디스플레이 > '터치 민감도' 켜기 (보호필름 부착 시)
-                </div>
-              </div>
+              class="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center text-white font-black text-lg font-mono">
+              <span>R</span>
             </div>
-          </section>
-
-          <section class="mb-20">
-            <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-8">
-              전문가 Q&A
-            </h2>
-            <div
-              class="bg-slate-50 p-8 rounded-[2.5rem] not-prose border border-slate-200"
-            >
-              <div class="flex items-center gap-4 mb-8">
-                <div
-                  class="w-16 h-16 rounded-full bg-gradient-to-tr from-purple-500 to-blue-500 p-1"
-                >
-                  <img
-                    src="https://via.placeholder.com/100x100.png?text=UX"
-                    alt="이수민 전문가"
-                    class="w-full h-full rounded-full bg-white object-cover border-2 border-white"
-                  />
-                </div>
-                <div>
-                  <h4 class="font-bold text-slate-900 text-lg">
-                    이수민 UX 연구원
-                  </h4>
-                  <span
-                    class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-md"
-                    >터치 반응 최적화 전문가</span
-                  >
-                </div>
-              </div>
-
-              <div class="space-y-6">
-                <div>
-                  <div
-                    class="bg-white p-4 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 inline-block max-w-[90%] mb-2"
-                  >
-                    <span class="text-blue-600 font-bold mr-1">Q.</span>
-                    <span class="font-bold text-slate-800"
-                      >모바일 터치 지연(Input Lag)이 결과에 영향을 주나요?</span
-                    >
-                  </div>
-                  <div
-                    class="bg-blue-600 p-4 rounded-2xl rounded-tr-none shadow-sm text-white inline-block max-w-[90%] ml-auto float-right text-sm leading-relaxed"
-                  >
-                    네, 맞습니다. 기기 성능과 주사율(Hz)에 따라 미세한 차이가
-                    발생합니다. 저희 테스트는 이를 자동으로 감지해 보정하므로
-                    <span class="font-bold text-yellow-300 underline"
-                      >순수한 반응속도</span
-                    >만 측정할 수 있습니다.
-                  </div>
-                  <div class="clear-both"></div>
-                </div>
-                <div>
-                  <div
-                    class="bg-white p-4 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 inline-block max-w-[90%] mb-2"
-                  >
-                    <span class="text-blue-600 font-bold mr-1">Q.</span>
-                    <span class="font-bold text-slate-800"
-                      >이 테스트의 보정 기능은 믿을만한가요?</span
-                    >
-                  </div>
-                  <div
-                    class="bg-blue-600 p-4 rounded-2xl rounded-tr-none shadow-sm text-white inline-block max-w-[90%] ml-auto float-right text-sm leading-relaxed"
-                  >
-                    물론입니다. 기기별 센서 민감도 편차를 실시간으로 조정하는
-                    알고리즘이 적용되어 있어, 객관적인 티어 측정이 가능합니다.
-                  </div>
-                  <div class="clear-both"></div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section class="mb-20">
-            <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-6">
-              명예의 전당 (User Reviews)
-            </h2>
-            <div
-              class="overflow-x-auto horizontal-scroll flex gap-4 pb-4 not-prose snap-x"
-            >
-              <div
-                class="min-w-[280px] bg-white p-6 rounded-3xl border border-slate-200 shadow-sm snap-center"
-              >
-                <div class="flex items-center gap-3 mb-4">
-                  <div
-                    class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-600"
-                  >
-                    🎮
-                  </div>
-                  <div>
-                    <p class="font-bold text-slate-900 text-sm">
-                      김영재 (게이머)
-                    </p>
-                    <p class="text-xs text-blue-500 font-bold">
-                      Latency: 175ms
-                    </p>
-                  </div>
-                </div>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  "가로 모드 지원이 신의 한 수! 발로란트 하기 전에 손풀기로
-                  딱입니다."
-                </p>
-              </div>
-              <div
-                class="min-w-[280px] bg-white p-6 rounded-3xl border border-slate-200 shadow-sm snap-center"
-              >
-                <div class="flex items-center gap-3 mb-4">
-                  <div
-                    class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-600"
-                  >
-                    💼
-                  </div>
-                  <div>
-                    <p class="font-bold text-slate-900 text-sm">
-                      박민주 (직장인)
-                    </p>
-                    <p class="text-xs text-green-500 font-bold">
-                      Latency: 220ms
-                    </p>
-                  </div>
-                </div>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  "로그인 없이 바로 기록돼서 출퇴근길에 부담 없이 해요. UI가
-                  깔끔해요."
-                </p>
-              </div>
-              <div
-                class="min-w-[280px] bg-white p-6 rounded-3xl border border-slate-200 shadow-sm snap-center"
-              >
-                <div class="flex items-center gap-3 mb-4">
-                  <div
-                    class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-600"
-                  >
-                    🚀
-                  </div>
-                  <div>
-                    <p class="font-bold text-slate-900 text-sm">
-                      이종호 (사업가)
-                    </p>
-                    <p class="text-xs text-purple-500 font-bold">
-                      Latency: 250ms
-                    </p>
-                  </div>
-                </div>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  "나이 들어서 느려진 줄 알았는데, 3주 훈련하고 30ms 줄였습니다.
-                  광고 없어서 굿!"
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <section>
-            <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-6">
-              왜 이 테스트인가요?
-            </h2>
-            <div
-              class="overflow-hidden rounded-3xl border border-slate-200 shadow-lg not-prose"
-            >
-              <table class="w-full text-left border-collapse bg-white">
-                <thead
-                  class="bg-slate-900 text-white text-xs uppercase tracking-wider"
-                >
-                  <tr>
-                    <th class="p-4 font-bold">플랫폼</th>
-                    <th class="p-4 font-bold text-center">보정</th>
-                    <th class="p-4 font-bold text-center">회전</th>
-                    <th class="p-4 font-bold text-center">광고</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 text-sm">
-                  <tr class="bg-blue-50/50">
-                    <td class="p-4 font-bold text-blue-700">본 사이트</td>
-                    <td class="p-4 text-center font-bold text-blue-600">O</td>
-                    <td class="p-4 text-center font-bold text-blue-600">O</td>
-                    <td class="p-4 text-center font-bold text-blue-600">X</td>
-                  </tr>
-                  <tr>
-                    <td class="p-4 font-medium text-slate-600">일반 앱</td>
-                    <td class="p-4 text-center text-slate-400">X</td>
-                    <td class="p-4 text-center text-slate-400">△</td>
-                    <td class="p-4 text-center text-red-500 font-bold">많음</td>
-                  </tr>
-                  <tr>
-                    <td class="p-4 font-medium text-slate-600">게임 내장</td>
-                    <td class="p-4 text-center text-slate-400">△</td>
-                    <td class="p-4 text-center text-slate-400">가로만</td>
-                    <td class="p-4 text-center text-slate-400">△</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+            반응속도 테스트
+          </a>
+          <p class="text-sm text-slate-500 leading-relaxed pr-4">
+            1ms 단위의 정확한 측정으로 당신의 순발력을 확인하고, 과학적 훈련
+            가이드를 통해 잠재력을 깨워보세요.
+          </p>
         </div>
-      </article>
-    </main>
-
-    <footer class="bg-white border-t border-slate-200">
-      <div
-        class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16"
-      >
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
-          <div class="space-y-4 col-span-2 md:col-span-1">
-            <a
-              href="/"
-              class="flex items-center gap-2 text-lg font-bold text-slate-900"
-            >
-              <div
-                class="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center text-white font-black text-lg font-mono"
-              >
-                <span>R</span>
-              </div>
-              반응속도 테스트
-            </a>
-            <p class="text-sm text-slate-500 leading-relaxed pr-4">
-              1ms 단위의 정확한 측정으로 당신의 순발력을 확인하고, 과학적 훈련
-              가이드를 통해 잠재력을 깨워보세요.
-            </p>
-          </div>
-          <div class="space-y-4">
-            <h4
-              class="text-sm font-bold text-slate-900 uppercase tracking-wider"
-            >
-              테스트 종류
-            </h4>
-            <ul class="space-y-2 text-sm">
-              <li>
-                <a
-                  href="/"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >기본 테스트</a
-                >
-              </li>
-              <li>
-                <a
-                  href="/valorant-banungsokdo-test.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >발로란트 테스트</a
-                >
-              </li>
-              <li>
-                <a href="/pro-banungsokdo-test.html" class="text-slate-500 hover:text-blue-600 transition-colors">
-                  프로게이머 반응속도 테스트
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/sori-banungsokdo-test.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >소리 반응 테스트</a
-                >
-              </li>
-              <li>
-                <a
-                  href="/mobile-banungsokdo-test.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >모바일 테스트</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="space-y-4">
-            <h4
-              class="text-sm font-bold text-slate-900 uppercase tracking-wider"
-            >
-              리소스
-            </h4>
-            <ul class="space-y-2 text-sm">
-              <li>
-                <a
-                  href="/banungsokdo-hyanghang-guide.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >향상 가이드</a
-                >
-              </li>
-              <li>
-                <a
-                  href="/test-jeonghwakseong-data.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >테스트 정확성</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >개발자 블로그</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="space-y-4">
-            <h4
-              class="text-sm font-bold text-slate-900 uppercase tracking-wider"
-            >
-              정책
-            </h4>
-            <ul class="space-y-2 text-sm">
-              <li>
-                <a
-                  href="/privacy.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors font-medium"
-                  >개인정보 처리방침</a
-                >
-              </li>
-              <li>
-                <a
-                  href="/terms.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >서비스 이용약관</a
-                >
-              </li>
-              <li>
-                <a
-                  href="/about.html"
-                  class="text-slate-500 hover:text-blue-600 transition-colors"
-                  >회사 소개</a
-                >
-              </li>
-            </ul>
-          </div>
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider">
+            테스트 종류
+          </h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="/" class="text-slate-500 hover:text-blue-600 transition-colors">기본 테스트</a>
+            </li>
+            <li>
+              <a href="/valorant-banungsokdo-test.html"
+                class="text-slate-500 hover:text-blue-600 transition-colors">발로란트 테스트</a>
+            </li>
+            <li>
+              <a href="/pro-banungsokdo-test.html" class="text-slate-500 hover:text-blue-600 transition-colors">
+                프로게이머 반응속도 테스트
+              </a>
+            </li>
+            <li>
+              <a href="/sori-banungsokdo-test.html" class="text-slate-500 hover:text-blue-600 transition-colors">소리 반응
+                테스트</a>
+            </li>
+            <li>
+              <a href="/mobile-banungsokdo-test.html" class="text-slate-500 hover:text-blue-600 transition-colors">모바일
+                테스트</a>
+            </li>
+          </ul>
         </div>
-        <div
-          class="border-t border-slate-100 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400"
-        >
-          <div
-            class="flex flex-col md:flex-row gap-2 md:gap-6 text-center md:text-left"
-          >
-            <p>&copy; 2024 반응속도 테스트. All rights reserved.</p>
-            <p>테스트 데이터는 로컬 저장되며, 개인 정보는 수집하지 않습니다.</p>
-          </div>
-          <div class="flex gap-4">
-            <a href="#" class="hover:text-slate-600 transition-colors"
-              ><span class="sr-only">Twitter</span
-              ><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"
-                ></path></svg
-            ></a>
-          </div>
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider">
+            리소스
+          </h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="/banungsokdo-hyanghang-guide.html"
+                class="text-slate-500 hover:text-blue-600 transition-colors">향상 가이드</a>
+            </li>
+            <li>
+              <a href="/test-jeonghwakseong-data.html" class="text-slate-500 hover:text-blue-600 transition-colors">테스트
+                정확성</a>
+            </li>
+            <li>
+              <a href="#" class="text-slate-500 hover:text-blue-600 transition-colors">개발자 블로그</a>
+            </li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider">
+            정책
+          </h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="/privacy.html" class="text-slate-500 hover:text-blue-600 transition-colors font-medium">개인정보
+                처리방침</a>
+            </li>
+            <li>
+              <a href="/terms.html" class="text-slate-500 hover:text-blue-600 transition-colors">서비스 이용약관</a>
+            </li>
+            <li>
+              <a href="/about.html" class="text-slate-500 hover:text-blue-600 transition-colors">회사 소개</a>
+            </li>
+          </ul>
         </div>
       </div>
-    </footer>
-    <script>
-      // ===== Mobile Menu Logic =====
-      const mobileMenuButton = document.getElementById("mobile-menu-button");
-      const mobileMenu = document.getElementById("mobile-menu");
-      const iconMenu = document.getElementById("icon-menu");
-      const iconClose = document.getElementById("icon-close");
+      <div
+        class="border-t border-slate-100 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+        <div class="flex flex-col md:flex-row gap-2 md:gap-6 text-center md:text-left">
+          <p>&copy; 2024 반응속도 테스트. All rights reserved.</p>
+          <p>테스트 데이터는 로컬 저장되며, 개인 정보는 수집하지 않습니다.</p>
+        </div>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-slate-600 transition-colors"><span class="sr-only">Twitter</span><svg
+              class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84">
+              </path>
+            </svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // ===== Mobile Menu Logic =====
+    const mobileMenuButton = document.getElementById("mobile-menu-button");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const iconMenu = document.getElementById("icon-menu");
+    const iconClose = document.getElementById("icon-close");
 
-      if (mobileMenuButton && mobileMenu) {
-        mobileMenuButton.addEventListener("click", () => {
-          const isOpen = mobileMenu.classList.contains("open");
-          if (isOpen) {
-            mobileMenu.classList.remove("open");
-            iconMenu.classList.remove("hidden");
-            iconClose.classList.add("hidden");
-          } else {
-            mobileMenu.classList.add("open");
-            iconMenu.classList.add("hidden");
-            iconClose.classList.remove("hidden");
-          }
+    if (mobileMenuButton && mobileMenu) {
+      mobileMenuButton.addEventListener("click", () => {
+        const isOpen = mobileMenu.classList.contains("open");
+        if (isOpen) {
+          mobileMenu.classList.remove("open");
+          iconMenu.classList.remove("hidden");
+          iconClose.classList.add("hidden");
+        } else {
+          mobileMenu.classList.add("open");
+          iconMenu.classList.add("hidden");
+          iconClose.classList.remove("hidden");
+        }
+      });
+
+      const mobileMenuLinks = mobileMenu.querySelectorAll("a");
+      mobileMenuLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          iconMenu.classList.remove("hidden");
+          iconClose.classList.add("hidden");
         });
+      });
+    }
 
-        const mobileMenuLinks = mobileMenu.querySelectorAll("a");
-        mobileMenuLinks.forEach((link) => {
-          link.addEventListener("click", () => {
-            mobileMenu.classList.remove("open");
-            iconMenu.classList.remove("hidden");
-            iconClose.classList.add("hidden");
-          });
-        });
-      }
+    // ===== Mobile Reaction Test Functionality =====
+    const startTestBtn = document.getElementById("startTest");
+    const startTestBtnContainer = document.getElementById(
+      "startTestBtnContainer"
+    );
+    const resetTestBtn = document.getElementById("resetTest");
+    const testArea = document.getElementById("testArea");
+    const testInstruction = document.getElementById("testInstruction");
+    const liveResult = document.getElementById("liveResult");
+    const roundTimeDisplay = document.getElementById("roundTime");
 
-      // ===== Mobile Reaction Test Functionality =====
-      const startTestBtn = document.getElementById("startTest");
-      const startTestBtnContainer = document.getElementById(
-        "startTestBtnContainer"
-      );
-      const resetTestBtn = document.getElementById("resetTest");
-      const testArea = document.getElementById("testArea");
-      const testInstruction = document.getElementById("testInstruction");
-      const liveResult = document.getElementById("liveResult");
-      const roundTimeDisplay = document.getElementById("roundTime");
+    const avgDisplay = document.getElementById("avgReactionTime");
+    const remainingDisplay = document.getElementById("remainingRounds");
 
-      const avgDisplay = document.getElementById("avgReactionTime");
-      const remainingDisplay = document.getElementById("remainingRounds");
+    const orientationToggle = document.getElementById("orientationToggle");
 
-      const orientationToggle = document.getElementById("orientationToggle");
+    // State Variables
+    let state = "idle"; // idle, waiting, ready, result
+    let startTime = 0;
+    let timeoutId = null;
+    let scores = [];
+    const totalRounds = 5;
 
-      // State Variables
-      let state = "idle"; // idle, waiting, ready, result
-      let startTime = 0;
-      let timeoutId = null;
-      let scores = [];
-      const totalRounds = 5;
-
-      // 1. Orientation Toggle Logic
-      if (orientationToggle) {
-        orientationToggle.addEventListener("click", () => {
-          const isPortrait = testArea.classList.contains("aspect-[3/4]");
-          if (isPortrait) {
-            testArea.classList.remove("aspect-[3/4]");
-            testArea.classList.add("aspect-[16/9]");
-            orientationToggle.innerHTML = `
+    // 1. Orientation Toggle Logic
+    if (orientationToggle) {
+      orientationToggle.addEventListener("click", () => {
+        const isPortrait = testArea.classList.contains("aspect-[3/4]");
+        if (isPortrait) {
+          testArea.classList.remove("aspect-[3/4]");
+          testArea.classList.add("aspect-[16/9]");
+          orientationToggle.innerHTML = `
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
                     </svg>
                     <span>세로 모드</span>`;
-          } else {
-            testArea.classList.remove("aspect-[16/9]");
-            testArea.classList.add("aspect-[3/4]");
-            orientationToggle.innerHTML = `
+        } else {
+          testArea.classList.remove("aspect-[16/9]");
+          testArea.classList.add("aspect-[3/4]");
+          orientationToggle.innerHTML = `
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 1v4m0 0h-4m4 0l-5-5" />
                     </svg>
                     <span>가로 모드</span>`;
-          }
-        });
-      }
-
-      // 2. Test Logic
-      startTestBtn.addEventListener("click", (e) => {
-        e.stopPropagation(); // Prevent bubbling to testArea
-        initTest();
-      });
-      resetTestBtn.addEventListener("click", resetGame);
-
-      function initTest() {
-        scores = [];
-        updateStats();
-        startTestBtnContainer.classList.add("hidden");
-        resetTestBtn.classList.remove("hidden");
-        orientationToggle.parentElement.style.opacity = "0.5"; // Dim top HUD
-        startRound();
-      }
-
-      function startRound() {
-        if (scores.length >= totalRounds) {
-          endGame();
-          return;
         }
+      });
+    }
 
-        state = "waiting";
-        // Reset UI to Red (Waiting) - Esports Style Red
-        testArea.className = testArea.className.replace(/bg-\w+-\d+/, "");
-        testArea.className = testArea.className.replace(
-          /bg-esports-gradient/,
-          ""
-        );
-        testArea.classList.remove(
-          "bg-white",
-          "bg-green-500",
-          "bg-blue-600",
-          "bg-rose-500"
-        );
-        testArea.classList.add("bg-rose-500");
+    // 2. Test Logic
+    startTestBtn.addEventListener("click", (e) => {
+      e.stopPropagation(); // Prevent bubbling to testArea
+      initTest();
+    });
+    resetTestBtn.addEventListener("click", resetGame);
 
-        testInstruction.innerHTML = `
+    function initTest() {
+      scores = [];
+      updateStats();
+      startTestBtnContainer.classList.add("hidden");
+      resetTestBtn.classList.remove("hidden");
+      orientationToggle.parentElement.style.opacity = "0.5"; // Dim top HUD
+      startRound();
+    }
+
+    function startRound() {
+      if (scores.length >= totalRounds) {
+        endGame();
+        return;
+      }
+
+      state = "waiting";
+      // Reset UI to Red (Waiting) - Esports Style Red
+      testArea.className = testArea.className.replace(/bg-\w+-\d+/, "");
+      testArea.className = testArea.className.replace(
+        /bg-esports-gradient/,
+        ""
+      );
+      testArea.classList.remove(
+        "bg-white",
+        "bg-green-500",
+        "bg-blue-600",
+        "bg-rose-500"
+      );
+      testArea.classList.add("bg-rose-500");
+
+      testInstruction.innerHTML = `
             <div class="text-6xl mb-4 text-white animate-pulse">✋</div>
             <h3 class="text-3xl font-black text-white tracking-tight">대기 (Wait)</h3>
             <p class="text-white/80 font-medium">초록색이 되면 즉시 터치!</p>
         `;
-        liveResult.classList.add("hidden");
-        testInstruction.classList.remove("hidden");
+      liveResult.classList.add("hidden");
+      testInstruction.classList.remove("hidden");
 
-        // Random Delay 1.5s ~ 4s
-        const delay = Math.floor(Math.random() * 2500) + 1500;
+      // Random Delay 1.5s ~ 4s
+      const delay = Math.floor(Math.random() * 2500) + 1500;
 
-        clearTimeout(timeoutId);
-        timeoutId = setTimeout(() => {
-          state = "ready";
-          testArea.classList.remove("bg-rose-500");
-          testArea.classList.add("bg-emerald-500"); // Esports Green
-          testInstruction.innerHTML = `
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        state = "ready";
+        testArea.classList.remove("bg-rose-500");
+        testArea.classList.add("bg-emerald-500"); // Esports Green
+        testInstruction.innerHTML = `
                 <div class="text-7xl mb-2 text-white animate-bounce">⚡️</div>
                 <h3 class="text-4xl font-black text-white tracking-tighter">터치! (TAP)</h3>
             `;
-          startTime = Date.now();
-        }, delay);
-      }
+        startTime = Date.now();
+      }, delay);
+    }
 
-      // Handle Tap (Support both Click and Touch)
-      testArea.addEventListener("mousedown", handleInput);
-      testArea.addEventListener("touchstart", (e) => {
-        e.preventDefault();
-        handleInput();
-      });
+    // Handle Tap (Support both Click and Touch)
+    testArea.addEventListener("mousedown", handleInput);
+    testArea.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      handleInput();
+    });
 
-      function handleInput() {
-        if (state === "waiting") {
-          // Too Early
-          clearTimeout(timeoutId);
-          testArea.classList.remove("bg-rose-500");
-          testArea.classList.add("bg-blue-600");
-          testInstruction.innerHTML = `
+    function handleInput() {
+      if (state === "waiting") {
+        // Too Early
+        clearTimeout(timeoutId);
+        testArea.classList.remove("bg-rose-500");
+        testArea.classList.add("bg-blue-600");
+        testInstruction.innerHTML = `
                 <div class="text-6xl mb-2 text-white">⚠️</div>
                 <h3 class="text-2xl font-bold text-white">너무 빨라요! (Foul)</h3>
                 <p class="text-white/80">예측샷 금지.<br>화면을 터치하여 재시도</p>
             `;
-          state = "idle";
-          const retryHandler = () => {
-            startRound();
-            testArea.removeEventListener("mousedown", retryHandler);
-            testArea.removeEventListener("touchstart", retryHandler);
-          };
-          setTimeout(() => {
-            testArea.addEventListener("mousedown", retryHandler);
-            testArea.addEventListener("touchstart", retryHandler);
-          }, 200);
-          return;
-        }
-
-        if (state === "ready") {
-          // Success
-          const endTime = Date.now();
-          const reactionTime = endTime - startTime;
-          scores.push(reactionTime);
-
-          state = "result";
-          updateStats();
-
-          testArea.classList.remove("bg-emerald-500");
-          testArea.classList.add("bg-slate-900"); // Result Background
-
-          testInstruction.classList.add("hidden");
-          liveResult.classList.remove("hidden");
-          roundTimeDisplay.textContent = `${reactionTime}ms`;
-
-          // Visual Feedback based on speed
-          if (reactionTime < 200) {
-            roundTimeDisplay.classList.add("text-emerald-400");
-            roundTimeDisplay.classList.remove("text-white", "text-yellow-400");
-          } else if (reactionTime < 300) {
-            roundTimeDisplay.classList.add("text-yellow-400");
-            roundTimeDisplay.classList.remove("text-white", "text-emerald-400");
-          } else {
-            roundTimeDisplay.classList.add("text-white");
-            roundTimeDisplay.classList.remove(
-              "text-emerald-400",
-              "text-yellow-400"
-            );
-          }
-
-          const nextHandler = () => {
-            startRound();
-            testArea.removeEventListener("mousedown", nextHandler);
-            testArea.removeEventListener("touchstart", nextHandler);
-          };
-          setTimeout(() => {
-            testArea.addEventListener("mousedown", nextHandler);
-            testArea.addEventListener("touchstart", nextHandler);
-          }, 200);
-        }
+        state = "idle";
+        const retryHandler = () => {
+          startRound();
+          testArea.removeEventListener("mousedown", retryHandler);
+          testArea.removeEventListener("touchstart", retryHandler);
+        };
+        setTimeout(() => {
+          testArea.addEventListener("mousedown", retryHandler);
+          testArea.addEventListener("touchstart", retryHandler);
+        }, 200);
+        return;
       }
 
-      function updateStats() {
-        const count = scores.length;
-        remainingDisplay.innerHTML = `${
-          totalRounds - count
+      if (state === "ready") {
+        // Success
+        const endTime = Date.now();
+        const reactionTime = endTime - startTime;
+        scores.push(reactionTime);
+
+        state = "result";
+        updateStats();
+
+        testArea.classList.remove("bg-emerald-500");
+        testArea.classList.add("bg-slate-900"); // Result Background
+
+        testInstruction.classList.add("hidden");
+        liveResult.classList.remove("hidden");
+        roundTimeDisplay.textContent = `${reactionTime}ms`;
+
+        // Visual Feedback based on speed
+        if (reactionTime < 200) {
+          roundTimeDisplay.classList.add("text-emerald-400");
+          roundTimeDisplay.classList.remove("text-white", "text-yellow-400");
+        } else if (reactionTime < 300) {
+          roundTimeDisplay.classList.add("text-yellow-400");
+          roundTimeDisplay.classList.remove("text-white", "text-emerald-400");
+        } else {
+          roundTimeDisplay.classList.add("text-white");
+          roundTimeDisplay.classList.remove(
+            "text-emerald-400",
+            "text-yellow-400"
+          );
+        }
+
+        const nextHandler = () => {
+          startRound();
+          testArea.removeEventListener("mousedown", nextHandler);
+          testArea.removeEventListener("touchstart", nextHandler);
+        };
+        setTimeout(() => {
+          testArea.addEventListener("mousedown", nextHandler);
+          testArea.addEventListener("touchstart", nextHandler);
+        }, 200);
+      }
+    }
+
+    function updateStats() {
+      const count = scores.length;
+      remainingDisplay.innerHTML = `${totalRounds - count
         }<span class="text-xs text-slate-400 ml-1">회</span>`;
 
-        if (count > 0) {
-          const sum = scores.reduce((a, b) => a + b, 0);
-          const avg = Math.round(sum / count);
-          avgDisplay.innerHTML = `${avg}<span class="text-xs text-slate-400 ml-1">ms</span>`;
-        } else {
-          avgDisplay.innerHTML = `0<span class="text-xs text-slate-400 ml-1">ms</span>`;
-        }
+      if (count > 0) {
+        const sum = scores.reduce((a, b) => a + b, 0);
+        const avg = Math.round(sum / count);
+        avgDisplay.innerHTML = `${avg}<span class="text-xs text-slate-400 ml-1">ms</span>`;
+      } else {
+        avgDisplay.innerHTML = `0<span class="text-xs text-slate-400 ml-1">ms</span>`;
+      }
+    }
+
+    function endGame() {
+      state = "idle";
+      const sum = scores.reduce((a, b) => a + b, 0);
+      const finalAvg = Math.round(sum / totalRounds);
+
+      // Calculate Tier
+      let tier = "";
+      let tierColor = "";
+      if (finalAvg < 180) {
+        tier = "CHALLENGER";
+        tierColor = "text-yellow-400";
+      } else if (finalAvg < 220) {
+        tier = "DIAMOND";
+        tierColor = "text-blue-400";
+      } else if (finalAvg < 260) {
+        tier = "PLATINUM";
+        tierColor = "text-green-400";
+      } else {
+        tier = "GOLD";
+        tierColor = "text-slate-400";
       }
 
-      function endGame() {
-        state = "idle";
-        const sum = scores.reduce((a, b) => a + b, 0);
-        const finalAvg = Math.round(sum / totalRounds);
+      // Show Final Result Overlay
+      testArea.classList.remove("bg-white", "bg-emerald-500", "bg-rose-500");
+      testArea.classList.add("bg-slate-900");
+      liveResult.classList.add("hidden");
+      testInstruction.classList.remove("hidden");
 
-        // Calculate Tier
-        let tier = "";
-        let tierColor = "";
-        if (finalAvg < 180) {
-          tier = "CHALLENGER";
-          tierColor = "text-yellow-400";
-        } else if (finalAvg < 220) {
-          tier = "DIAMOND";
-          tierColor = "text-blue-400";
-        } else if (finalAvg < 260) {
-          tier = "PLATINUM";
-          tierColor = "text-green-400";
-        } else {
-          tier = "GOLD";
-          tierColor = "text-slate-400";
-        }
-
-        // Show Final Result Overlay
-        testArea.classList.remove("bg-white", "bg-emerald-500", "bg-rose-500");
-        testArea.classList.add("bg-slate-900");
-        liveResult.classList.add("hidden");
-        testInstruction.classList.remove("hidden");
-
-        testInstruction.innerHTML = `
+      testInstruction.innerHTML = `
             <div class="text-5xl mb-2">🏆</div>
             <h3 class="text-lg font-bold text-slate-400 uppercase tracking-widest mb-1">Final Result</h3>
             <p class="text-5xl font-black text-white mb-2 tracking-tighter">${finalAvg}ms</p>
@@ -1088,26 +910,26 @@
             <button onclick="resetGame()" class="w-full bg-white text-slate-900 rounded-xl py-3 font-bold text-sm hover:bg-slate-200 transition-colors shadow-lg">다시 도전 (Replay)</button>
         `;
 
-        startTestBtnContainer.classList.add("hidden");
-        resetTestBtn.classList.add("hidden");
-        orientationToggle.parentElement.style.opacity = "1";
-      }
+      startTestBtnContainer.classList.add("hidden");
+      resetTestBtn.classList.add("hidden");
+      orientationToggle.parentElement.style.opacity = "1";
+    }
 
 
-        function resetGame() {
-          clearTimeout(timeoutId);
-          state = "idle";
-          scores = [];
-          updateStats();
-  
-          // Reset UI
-          testArea.className = testArea.className.replace(/bg-\w+-\d+/, "");
-          testArea.classList.add("bg-white"); // Back to clean state
-          liveResult.classList.add("hidden");
-          testInstruction.classList.remove("hidden");
-  
-          // Initial Start Screen HTML
-          testInstruction.innerHTML = `
+    function resetGame() {
+      clearTimeout(timeoutId);
+      state = "idle";
+      scores = [];
+      updateStats();
+
+      // Reset UI
+      testArea.className = testArea.className.replace(/bg-\w+-\d+/, "");
+      testArea.classList.add("bg-white"); // Back to clean state
+      liveResult.classList.add("hidden");
+      testInstruction.classList.remove("hidden");
+
+      // Initial Start Screen HTML
+      testInstruction.innerHTML = `
               <div class="w-20 h-20 bg-blue-50 rounded-3xl flex items-center justify-center mx-auto mb-6 text-4xl shadow-inner text-blue-500">
                   👆
               </div>
@@ -1119,20 +941,21 @@
                   </button>
               </div>
           `;
-          
-    
-          const newStartTestBtn = document.getElementById("startTest");
-          if (newStartTestBtn) {
-              newStartTestBtn.addEventListener("click", (e) => {
-                  e.stopPropagation();
-                  initTest();
-              });
-          }
 
-          startTestBtnContainer.classList.remove("hidden"); 
-          resetTestBtn.classList.add("hidden");
-          orientationToggle.parentElement.style.opacity = "1";
-        }
-    </script>
-  </body>
+
+      const newStartTestBtn = document.getElementById("startTest");
+      if (newStartTestBtn) {
+        newStartTestBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          initTest();
+        });
+      }
+
+      startTestBtnContainer.classList.remove("hidden");
+      resetTestBtn.classList.add("hidden");
+      orientationToggle.parentElement.style.opacity = "1";
+    }
+  </script>
+</body>
+
 </html>
