@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게임화 기능 테스트</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        body {
+            font-family: "Pretendard", -apple-system, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+        .bento-card {
+            background: white;
+            border-radius: 1.5rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05),
+              0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+              0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <div class="container mx-auto px-4 py-16 max-w-4xl">
+        <h1 class="text-3xl font-bold text-center text-slate-900 mb-12">게임화 기능 테스트</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bento-card p-6">
+                <h2 class="text-xl font-bold text-slate-900 mb-4">등급 및 경험치</h2>
+                
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-indigo-100">
+                        <div class="text-xs text-slate-400 font-bold mb-1">내 레벨</div>
+                        <div id="user-level" class="text-xl font-black text-slate-800">1</div>
+                        <div id="level-progress" class="w-full bg-slate-200 rounded-full h-2 mt-2">
+                            <div id="level-progress-bar" class="bg-gradient-to-r from-indigo-500 to-purple-500 h-2 rounded-full" style="width: 30%;"></div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-indigo-100">
+                        <div class="text-xs text-slate-400 font-bold mb-1">내 경험치</div>
+                        <div id="user-exp" class="text-xl font-black text-indigo-600">120/400</div>
+                    </div>
+                </div>
+                
+                <div class="space-y-3">
+                    <button id="level-up-btn" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg transition-colors">
+                        레벨업 테스트
+                    </button>
+                    <button id="gain-exp-btn" class="w-full py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg transition-colors">
+                        경험치 획득
+                    </button>
+                </div>
+            </div>
+            
+            <div class="bento-card p-6">
+                <h2 class="text-xl font-bold text-slate-900 mb-4">업적 시스템</h2>
+                
+                <div class="mb-4">
+                    <div class="flex justify-between text-sm font-bold mb-2">
+                        <span class="text-slate-800">업적</span>
+                        <span id="achievements-count" class="text-indigo-600 font-mono">0/12</span>
+                    </div>
+                    <div id="achievements-list" class="h-40 overflow-y-auto border border-slate-200 rounded-lg p-3 bg-slate-50">
+                        <div class="text-sm text-slate-500 text-center pt-10">획득한 업적이 없습니다</div>
+                    </div>
+                </div>
+                
+                <button id="unlock-achievement-btn" class="w-full py-2 bg-yellow-500 hover:bg-yellow-600 text-white font-bold rounded-lg transition-colors">
+                    업적 해금 테스트
+                </button>
+            </div>
+        </div>
+        
+        <div class="bento-card p-6">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">리더보드 테스트</h2>
+            
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">순위</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">닉네임</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">점수</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">날짜</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body" class="bg-white divide-y divide-slate-200">
+                        <tr>
+                            <td colspan="4" class="px-6 py-4 text-center text-slate-500">리더보드 데이터 없음</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-4 flex gap-3">
+                <button id="add-score-btn" class="py-2 px-4 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg transition-colors">
+                    점수 추가
+                </button>
+                <button id="view-leaderboard-btn" class="py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors">
+                    리더보드 조회
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모듈 스크립트 로드 -->
+    <script src="js/core/ModuleSystem.js"></script>
+    <script src="js/core/BaseModule.js"></script>
+    <script src="js/core/PrecisionTimer.js"></script>
+    <script src="js/models/UserModels.js"></script>
+    <script src="js/modules/AchievementManager.js"></script>
+    <script src="js/modules/LevelManager.js"></script>
+    <script src="js/modules/LeaderboardManager.js"></script>
+    <script src="js/modules/TrainingManager.js"></script>
+    <script src="js/modules/DataManager.js"></script>
+    <script src="js/modules/TestEngine.js"></script>
+    <script src="js/modules/UIManager.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            // 임시 앱 초기화 (테스트 용도)
+            if (window.moduleSystem && !window.moduleSystem.isInitialized) {
+                // DataManager 먼저 초기화
+                window.moduleSystem.registerModule('DataManager', DataManager, []);
+                window.moduleSystem.registerModule('AchievementManager', AchievementManager, ['DataManager']);
+                window.moduleSystem.registerModule('LevelManager', LevelManager, ['DataManager']);
+                window.moduleSystem.registerModule('LeaderboardManager', LeaderboardManager, ['DataManager', 'AchievementManager']);
+                
+                await window.moduleSystem.initializeModules();
+                
+                console.log('모듈 시스템 초기화 완료');
+                
+                // 테스트 버튼 이벤트 연결
+                setupTestButtons();
+            } else {
+                // 이미 초기화된 경우, 모듈 접근 가능
+                setupTestButtons();
+            }
+        });
+
+        function setupTestButtons() {
+            // 레벨업 테스트 버튼
+            document.getElementById('level-up-btn').addEventListener('click', function() {
+                try {
+                    const levelManager = window.moduleSystem.getModule('LevelManager');
+                    const dataManager = window.moduleSystem.getModule('DataManager');
+                    
+                    // 현재 경험치 가져오기
+                    const profile = dataManager.getUserProfile();
+                    const currentExp = profile.experience || 0;
+                    
+                    // 경험치 추가 (100씩 증가)
+                    const newExp = currentExp + 100;
+                    dataManager.updateUserProfile({ experience: newExp });
+                    
+                    // 레벨 업데이트
+                    levelManager.updateUserLevel(0); // 실제 추가 경험치는 0, 현재 누적 경험치 기반
+                    
+                    // UI 업데이트
+                    updateUserLevelInfo();
+                    
+                    alert('레벨업 테스트 완료!');
+                } catch (error) {
+                    console.error('레벨업 테스트 오류:', error);
+                    alert('레벨업 테스트 중 오류 발생: ' + error.message);
+                }
+            });
+            
+            // 경험치 획득 테스트 버튼
+            document.getElementById('gain-exp-btn').addEventListener('click', function() {
+                try {
+                    const levelManager = window.moduleSystem.getModule('LevelManager');
+                    const dataManager = window.moduleSystem.getModule('DataManager');
+                    
+                    // 테스트용 경험치 추가
+                    const testResult = {
+                        average: 180,
+                        best: 150,
+                        consistency: 85
+                    };
+                    
+                    const expGain = levelManager.calculateTestExp(testResult);
+                    levelManager.updateUserLevel(expGain);
+                    
+                    // UI 업데이트
+                    updateUserLevelInfo();
+                    
+                    alert(`경험치 ${expGain}를 획득했습니다!`);
+                } catch (error) {
+                    console.error('경험치 획득 테스트 오류:', error);
+                    alert('경험치 획득 테스트 중 오류 발생: ' + error.message);
+                }
+            });
+            
+            // 업적 해금 테스트 버튼
+            document.getElementById('unlock-achievement-btn').addEventListener('click', function() {
+                try {
+                    const achievementManager = window.moduleSystem.getModule('AchievementManager');
+                    
+                    // 테스트용 업적 해금 (임의의 업적 ID 사용)
+                    const achievementIds = ['first_test', 'sub_200', 'five_tests', 'sub_150', 'perfect_consistency'];
+                    const randomAchievement = achievementIds[Math.floor(Math.random() * achievementIds.length)];
+                    
+                    const result = achievementManager.unlockAchievement(randomAchievement);
+                    
+                    if (result) {
+                        alert(`업적 "${randomAchievement}" 해금 성공!`);
+                    } else {
+                        alert(`업적 "${randomAchievement}"는 이미 해금되었거나 존재하지 않습니다.`);
+                    }
+                    
+                    // UI 업데이트
+                    updateAchievementsInfo();
+                } catch (error) {
+                    console.error('업적 해금 테스트 오류:', error);
+                    alert('업적 해금 테스트 중 오류 발생: ' + error.message);
+                }
+            });
+            
+            // 점수 추가 테스트 버튼
+            document.getElementById('add-score-btn').addEventListener('click', function() {
+                try {
+                    const leaderboardManager = window.moduleSystem.getModule('LeaderboardManager');
+                    const dataManager = window.moduleSystem.getModule('DataManager');
+                    
+                    // 테스트용 결과 생성
+                    const testResult = {
+                        average: Math.floor(Math.random() * 200) + 100, // 100-300ms 사이의 랜덤 값
+                        best: Math.floor(Math.random() * 150) + 80,    // 80-230ms 사이의 랜덤 값
+                        consistency: Math.floor(Math.random() * 40) + 60, // 60-100% 사이의 랜덤 값
+                        deviceInfo: { userAgent: navigator.userAgent }
+                    };
+                    
+                    const profile = dataManager.getUserProfile();
+                    leaderboardManager.updateLeaderboard(testResult, profile.id);
+                    
+                    alert(`점수 ${testResult.average}ms가 리더보드에 추가되었습니다!`);
+                } catch (error) {
+                    console.error('점수 추가 테스트 오류:', error);
+                    alert('점수 추가 테스트 중 오류 발생: ' + error.message);
+                }
+            });
+            
+            // 리더보드 조회 버튼
+            document.getElementById('view-leaderboard-btn').addEventListener('click', function() {
+                try {
+                    const leaderboardManager = window.moduleSystem.getModule('LeaderboardManager');
+                    
+                    // 리더보드 데이터 가져오기
+                    const leaderboard = leaderboardManager.getLeaderboard('standard', 10);
+                    
+                    if (leaderboard.length > 0) {
+                        const tbody = document.getElementById('leaderboard-body');
+                        tbody.innerHTML = '';
+                        
+                        leaderboard.forEach((entry, index) => {
+                            const row = document.createElement('tr');
+                            
+                            row.innerHTML = `
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">${entry.rank}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">${entry.nickname}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">${entry.score}ms</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">${new Date(entry.date).toLocaleDateString()}</td>
+                            `;
+                            
+                            tbody.appendChild(row);
+                        });
+                    } else {
+                        const tbody = document.getElementById('leaderboard-body');
+                        tbody.innerHTML = '<tr><td colspan="4" class="px-6 py-4 text-center text-slate-500">리더보드 데이터 없음</td></tr>';
+                    }
+                } catch (error) {
+                    console.error('리더보드 조회 오류:', error);
+                    alert('리더보드 조회 중 오류 발생: ' + error.message);
+                }
+            });
+        }
+
+        // 사용자 레벨 정보 업데이트 함수
+        function updateUserLevelInfo() {
+            try {
+                const levelManager = window.moduleSystem ? window.moduleSystem.getModule('LevelManager') : null;
+                const dataManager = window.moduleSystem ? window.moduleSystem.getModule('DataManager') : null;
+                
+                if (levelManager && dataManager) {
+                    const profile = dataManager.getUserProfile();
+                    const levelProgress = levelManager.getLevelProgress(profile.experience);
+                    
+                    document.getElementById('user-level').textContent = profile.level;
+                    document.getElementById('user-exp').textContent = `${profile.experience} XP`;
+                    document.getElementById('level-progress-bar').style.width = `${levelProgress.progressPercentage}%`;
+                }
+            } catch (error) {
+                console.error('레벨 정보 업데이트 오류:', error);
+            }
+        }
+
+        // 업적 정보 업데이트 함수
+        function updateAchievementsInfo() {
+            try {
+                const achievementManager = window.moduleSystem ? window.moduleSystem.getModule('AchievementManager') : null;
+                
+                if (achievementManager) {
+                    const progress = achievementManager.getAchievementProgress();
+                    document.getElementById('achievements-count').textContent = 
+                        `${progress.unlocked}/${progress.total}`;
+                    
+                    const unlocked = achievementManager.getUnlockedAchievements();
+                    const listElement = document.getElementById('achievements-list');
+                    
+                    if (unlocked.length > 0) {
+                        listElement.innerHTML = '';
+                        unlocked.forEach(achievement => {
+                            const div = document.createElement('div');
+                            div.className = 'flex items-center gap-2 p-2 hover:bg-indigo-50 rounded-lg';
+                            div.innerHTML = `
+                                <i class="fa-solid fa-trophy text-yellow-500"></i>
+                                <div>
+                                    <div class="font-medium text-slate-800">${achievement.name}</div>
+                                    <div class="text-xs text-slate-500">${achievement.description}</div>
+                                </div>
+                            `;
+                            listElement.appendChild(div);
+                        });
+                    } else {
+                        listElement.innerHTML = '<div class="text-sm text-slate-500 text-center pt-10">획득한 업적이 없습니다</div>';
+                    }
+                }
+            } catch (error) {
+                console.error('업적 정보 업데이트 오류:', error);
+            }
+        }
+
+        // 이벤트 리스너 설정
+        if (window.moduleSystem) {
+            window.moduleSystem.getEventBus().on('app:ready', () => {
+                console.log('앱 준비 완료');
+                updateUserLevelInfo();
+                updateAchievementsInfo();
+            });
+            
+            // 업적 해금 이벤트 리스너
+            window.moduleSystem.getEventBus().on('achievement:unlocked', () => {
+                console.log('업적 해금 감지');
+                setTimeout(updateAchievementsInfo, 500);
+            });
+            
+            // 레벨 업 이벤트 리스너
+            window.moduleSystem.getEventBus().on('level:upgraded', () => {
+                console.log('레벨 업 감지');
+                setTimeout(updateUserLevelInfo, 500);
+            });
+        }
+    </script>
+</body>
+</html>

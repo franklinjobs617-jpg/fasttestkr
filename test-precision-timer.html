@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高精度计时器测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>高精度计时器和数据模型测试</h1>
+    
+    <div class="card">
+        <h2>高精度计时器测试</h2>
+        <button id="startBtn">开始计时</button>
+        <button id="stopBtn">停止计时</button>
+        <button id="resetBtn">重置</button>
+        <button id="calibrateBtn">校准计时器</button>
+        <div id="timerResult" class="result">计时器未启动</div>
+        <div id="calibrationResult" class="result"></div>
+    </div>
+    
+    <div class="card">
+        <h2>数据模型测试</h2>
+        <button id="createProfileBtn">创建用户档案</button>
+        <button id="createTestResultBtn">创建测试结果</button>
+        <button id="createAchievementBtn">创建成就</button>
+        <div id="modelResult" class="result"></div>
+    </div>
+
+    <!-- 引入我们创建的模块 -->
+    <script src="js/core/PrecisionTimer.js"></script>
+    <script src="js/models/UserModels.js"></script>
+
+    <script>
+        // 高精度计时器测试
+        const timer = new PrecisionTimer();
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const calibrateBtn = document.getElementById('calibrateBtn');
+        const timerResult = document.getElementById('timerResult');
+        const calibrationResult = document.getElementById('calibrationResult');
+
+        startBtn.addEventListener('click', () => {
+            timer.start();
+            timerResult.textContent = '计时器已启动...';
+        });
+
+        stopBtn.addEventListener('click', () => {
+            const elapsed = timer.stop();
+            timerResult.textContent = `计时结果: ${elapsed.toFixed(3)} 毫秒`;
+        });
+
+        resetBtn.addEventListener('click', () => {
+            timer.reset();
+            timerResult.textContent = '计时器已重置';
+        });
+
+        calibrateBtn.addEventListener('click', async () => {
+            calibrationResult.textContent = '正在校准...';
+            
+            // 执行校准
+            const calibration = await TimerCalibrator.calibrate(5);
+            const resolution = TimerCalibrator.getTimerResolution();
+            
+            calibrationResult.innerHTML = `
+                <strong>校准结果:</strong><br>
+                平均开销: ${calibration.averageOverhead} 毫秒<br>
+                最小开销: ${calibration.minOverhead} 毫秒<br>
+                最大开销: ${calibration.maxOverhead} 毫秒<br>
+                <br>
+                <strong>计时器分辨率:</strong><br>
+                测量最小分辨率: ${resolution.measuredMinResolution.toFixed(6)} 毫秒<br>
+                测量平均分辨率: ${resolution.measuredAverageResolution.toFixed(6)} 毫秒
+            `;
+        });
+
+        // 数据模型测试
+        const createProfileBtn = document.getElementById('createProfileBtn');
+        const createTestResultBtn = document.getElementById('createTestResultBtn');
+        const createAchievementBtn = document.getElementById('createAchievementBtn');
+        const modelResult = document.getElementById('modelResult');
+
+        createProfileBtn.addEventListener('click', () => {
+            const profile = new UserProfile({
+                nickname: '测试用户',
+                level: 5
+            });
+            
+            modelResult.innerHTML = `
+                <strong>用户档案创建成功:</strong><br>
+                ID: ${profile.id}<br>
+                昵称: ${profile.nickname}<br>
+                等级: ${profile.level}<br>
+                创建时间: ${profile.createdAt}
+            `;
+        });
+
+        createTestResultBtn.addEventListener('click', () => {
+            const testResult = new TestResult({
+                scores: [150, 145, 155, 140, 160],
+                mode: 'standard'
+            });
+            
+            testResult.calculateStats(); // 计算统计数据
+            
+            modelResult.innerHTML = `
+                <strong>测试结果创建成功:</strong><br>
+                ID: ${testResult.id}<br>
+                模式: ${testResult.mode}<br>
+                平均反应时间: ${testResult.average}ms<br>
+                最佳反应时间: ${testResult.best}ms<br>
+                一致性: ${testResult.consistency.toFixed(2)}%
+            `;
+        });
+
+        createAchievementBtn.addEventListener('click', () => {
+            const achievement = new Achievement({
+                name: '快速反应',
+                description: '首次测试低于150ms',
+                category: 'speed'
+            });
+            
+            modelResult.innerHTML = `
+                <strong>成就创建成功:</strong><br>
+                ID: ${achievement.id}<br>
+                名称: ${achievement.name}<br>
+                描述: ${achievement.description}<br>
+                类别: ${achievement.category}<br>
+                已解锁: ${achievement.isUnlocked()}
+            `;
+        });
+    </script>
+</body>
+</html>

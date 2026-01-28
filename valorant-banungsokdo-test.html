@@ -209,58 +209,61 @@
     ></div>
 
     <header
-      class="fixed w-full top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/80 transition-all duration-300"
+      class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200 shadow-sm"
     >
       <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-16">
-          <!-- Logo -->
-          <a href="/" class="group flex items-center gap-2.5">
+        <div class="flex justify-between items-center h-14">
+          <a href="/" class="group flex items-center gap-2">
             <div
-              class="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform"
+              class="w-7 h-7 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform"
             >
-              <span class="text-white font-bold text-lg leading-none">R</span>
+              <span class="text-white font-bold text-sm leading-none">R</span>
             </div>
             <span
-              class="text-lg font-bold text-slate-800 tracking-tight group-hover:text-blue-600 transition-colors"
+              class="text-base font-bold text-slate-800 tracking-tight group-hover:text-blue-600 transition-colors"
               >반응속도 테스트</span
             >
           </a>
 
-          <!-- Desktop Navigation -->
-          <nav class="hidden md:flex items-center space-x-1">
+          <nav class="hidden md:flex items-center space-x-1 overflow-x-auto pb-1">
             <a
-              href="/"
-              class="px-3 py-2 rounded-full text-sm font-bold text-blue-600 bg-blue-50"
+              href="./index.html"
+              class="nav-link px-3.5 py-2 rounded-full text-sm font-bold text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap"
+              data-page="home"
               >홈</a
             >
             <a
-              href="/valorant-banungsokdo-test.html"
-              class="px-3 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all"
+              href="./valorant-banungsokdo-test.html"
+              class="nav-link px-3.5 py-2 rounded-full text-sm font-bold text-blue-600 bg-blue-50 whitespace-nowrap"
+              data-page="valorant"
               >발로란트</a
             >
             <a
-              href="/sori-banungsokdo-test.html"
-              class="px-3 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all"
+              href="./sori-banungsokdo-test.html"
+              class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap"
+              data-page="sound"
               >소리</a
             >
             <a
-              href="/mobile-banungsokdo-test.html"
-              class="px-3 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all"
+              href="./mobile-banungsokdo-test.html"
+              class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap"
+              data-page="mobile"
               >모바일</a
             >
             <a
-              href="/pro-banungsokdo-test.html"
-              class="px-3 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all"
-              >프로게이머 반응속도 테스트</a
+              href="./pro-banungsokdo-test.html"
+              class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap"
+              data-page="pro"
+              >프로게이머</a
             >
             <a
-              href="/banungsokdo-hyanghang-guide.html"
-              class="px-3 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all"
+              href="./banungsokdo-hyanghang-guide.html"
+              class="nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap"
+              data-page="guide"
               >향상 가이드</a
             >
           </nav>
 
-          <!-- Desktop Utilities -->
           <div class="hidden md:flex items-center gap-4">
             <div
               class="flex items-center gap-2 text-xs font-medium text-slate-400 bg-slate-100 px-3 py-1.5 rounded-full"
@@ -272,50 +275,57 @@
             </div>
           </div>
 
-          <!-- Mobile Menu Button -->
           <button
             id="mobile-menu-button"
             class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors"
+            aria-label="모바일 메뉴 열기"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
           >
             <i class="fa-solid fa-bars text-xl"></i>
           </button>
         </div>
       </div>
 
-      <!-- Mobile Menu Dropdown -->
       <div
         id="mobile-menu"
-        class="md:hidden bg-white border-b border-slate-100 shadow-lg"
+        class="md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-lg z-50"
       >
-        <div class="px-4 pt-2 pb-6 space-y-1">
+        <div class="px-4 pt-2 pb-6 space-y-1 max-h-[80vh] overflow-y-auto">
           <a
-            href="/"
-            class="block px-3 py-3 rounded-xl text-base font-semibold text-blue-600 bg-blue-50"
+            href="./index.html"
+            class="nav-link block px-3 py-3.5 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50"
+            data-page="home"
             >홈</a
           >
           <a
-            href="/valorant-banungsokdo-test.html"
-            class="block px-3 py-3 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50"
+            href="./valorant-banungsokdo-test.html"
+            class="nav-link block px-3 py-3.5 rounded-xl text-base font-semibold text-blue-600 bg-blue-50"
+            data-page="valorant"
             >발로란트 테스트</a
           >
           <a
-            href="/sori-banungsokdo-test.html"
-            class="block px-3 py-3 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50"
+            href="./sori-banungsokdo-test.html"
+            class="nav-link block px-3 py-3.5 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50"
+            data-page="sound"
             >소리 반응 테스트</a
           >
           <a
-            href="/mobile-banungsokdo-test.html"
-            class="block px-3 py-3 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50"
+            href="./mobile-banungsokdo-test.html"
+            class="nav-link block px-3 py-3.5 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50"
+            data-page="mobile"
             >모바일 테스트</a
           >
           <a
-            href="/pro-banungsokdo-test.html"
-            class="px-3 py-2 rounded-full text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all"
-            >프로게이머 반응속도 테스트</a
+            href="./pro-banungsokdo-test.html"
+            class="nav-link block px-3 py-3.5 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50"
+            data-page="pro"
+            >프로게이머 테스트</a
           >
           <a
-            href="/banungsokdo-hyanghang-guide.html"
-            class="block px-3 py-3 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50"
+            href="./banungsokdo-hyanghang-guide.html"
+            class="nav-link block px-3 py-3.5 rounded-xl text-base font-medium text-slate-600 hover:bg-slate-50"
+            data-page="guide"
             >향상 가이드</a
           >
         </div>
@@ -1120,6 +1130,78 @@
         navigator.clipboard
           .writeText(text)
           .then(() => alert("결과가 복사되었습니다!"));
+      });
+    </script>
+    
+    <!-- Navigation Highlight Script -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // 현재 페이지 식별
+        const currentPage = getCurrentPage();
+        
+        // 모든 네비게이션 링크 가져오기
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        // 각 링크에 대해 클릭 이벤트 및 현재 페이지 확인
+        navLinks.forEach(link => {
+          const linkPage = link.getAttribute('data-page');
+          
+          // 현재 페이지와 일치하는 링크에 활성 클래스 추가
+          if (currentPage === linkPage) {
+            setActiveLink(link);
+          }
+          
+          // 클릭 시 활성 링크 업데이트
+          link.addEventListener('click', function(e) {
+            setTimeout(() => {
+              updateActiveLink();
+            }, 100);
+          });
+        });
+        
+        // 현재 페이지 식별 함수
+        function getCurrentPage() {
+          const path = window.location.pathname.toLowerCase();
+          
+          if (path.includes('index') || path === '/' || path === '/index.html') {
+            return 'home';
+          } else if (path.includes('valorant')) {
+            return 'valorant';
+          } else if (path.includes('sori')) {
+            return 'sound';
+          } else if (path.includes('mobile')) {
+            return 'mobile';
+          } else if (path.includes('pro')) {
+            return 'pro';
+          } else if (path.includes('hyanghang')) {
+            return 'guide';
+          }
+          
+          return 'home'; // 기본값
+        }
+        
+        // 활성 링크 설정 함수
+        function setActiveLink(element) {
+          // 먼저 모든 링크에서 활성 클래스 제거
+          navLinks.forEach(link => {
+            link.classList.remove('text-blue-600', 'bg-blue-50', 'font-bold');
+            link.classList.add('text-slate-500');
+          });
+          
+          // 지정된 요소에 활성 클래스 추가
+          element.classList.remove('text-slate-500');
+          element.classList.add('text-blue-600', 'bg-blue-50', 'font-bold');
+        }
+        
+        // 활성 링크 업데이트 함수
+        function updateActiveLink() {
+          const currentPage = getCurrentPage();
+          const activeLink = document.querySelector(`[data-page="${currentPage}"]`);
+          
+          if (activeLink) {
+            setActiveLink(activeLink);
+          }
+        }
       });
     </script>
   </body>
