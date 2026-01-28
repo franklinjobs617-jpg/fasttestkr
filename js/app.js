@@ -11,7 +11,12 @@ const APP_CONFIG = {
   modules: [
     'DataManager',
     'TestEngine', 
-    'UIManager'
+    'UIManager',
+    'AchievementManager',
+    'LevelManager',
+    'LeaderboardManager',
+    'TrainingManager',
+    'RecentRecordsManager'
   ]
 };
 
@@ -40,6 +45,10 @@ document.head.appendChild(leaderboardScript);
 const trainingScript = document.createElement('script');
 trainingScript.src = 'js/modules/TrainingManager.js';
 document.head.appendChild(trainingScript);
+
+const recentRecordsScript = document.createElement('script');
+recentRecordsScript.src = 'js/modules/RecentRecordsManager.js';
+document.head.appendChild(recentRecordsScript);
 
 
 
@@ -161,6 +170,7 @@ class ReactionTestApp {
     this.moduleSystem.registerModule('LevelManager', LevelManager, ['DataManager']);
     this.moduleSystem.registerModule('LeaderboardManager', LeaderboardManager, ['DataManager', 'AchievementManager']);
     this.moduleSystem.registerModule('TrainingManager', TrainingManager, ['DataManager', 'AchievementManager']);
+    this.moduleSystem.registerModule('RecentRecordsManager', RecentRecordsManager, ['DataManager']);
 
     
     console.log(`📦 Registered ${APP_CONFIG.modules.length} modules`);

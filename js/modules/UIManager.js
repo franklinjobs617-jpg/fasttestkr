@@ -4,36 +4,36 @@
 class UIManager extends BaseModule {
   constructor(moduleSystem) {
     super(moduleSystem);
-    
+
     this.animations = {
       enabled: true,
       duration: 300
     };
-    
+
     this.notifications = [];
     this.modals = new Map();
   }
 
   async initialize() {
     await super.initialize();
-    
+
     this.log('log', 'Initializing UIManager');
-    
+
     // 初始化移动端菜单
     this._initializeMobileMenu();
-    
+
     // 初始化通知系统
     this._initializeNotifications();
-    
+
     // 初始化模态框系统
     this._initializeModals();
-    
+
     // 监听测试引擎事件
     this._bindTestEngineEvents();
-    
+
     // 加载用户界面配置
     this._loadUIConfig();
-    
+
     this.log('log', 'UIManager initialized successfully');
   }
 
@@ -46,25 +46,25 @@ class UIManager extends BaseModule {
   showNotification(message, type = 'info', duration = 3000) {
     const notification = this._createNotification(message, type, duration);
     this.notifications.push(notification);
-    
+
     // 添加到DOM
     const container = this._getNotificationContainer();
     container.appendChild(notification.element);
-    
+
     // 显示动画
     requestAnimationFrame(() => {
       notification.element.classList.add('show');
     });
-    
+
     // 自动隐藏
     if (duration > 0) {
       setTimeout(() => {
         this.hideNotification(notification.id);
       }, duration);
     }
-    
+
     this.emit('ui:notificationShown', { id: notification.id, message, type });
-    
+
     return notification.id;
   }
 
@@ -75,17 +75,17 @@ class UIManager extends BaseModule {
   hideNotification(notificationId) {
     const notification = this.notifications.find(n => n.id === notificationId);
     if (!notification) return;
-    
+
     notification.element.classList.remove('show');
-    
+
     setTimeout(() => {
       if (notification.element.parentNode) {
         notification.element.parentNode.removeChild(notification.element);
       }
-      
+
       this.notifications = this.notifications.filter(n => n.id !== notificationId);
     }, this.animations.duration);
-    
+
     this.emit('ui:notificationHidden', { id: notificationId });
   }
 
@@ -255,13 +255,13 @@ class UIManager extends BaseModule {
     if (!progressBar) return;
 
     const clampedProgress = Math.max(0, Math.min(100, progress));
-    
+
     if (animated) {
       progressBar.style.transition = 'width 0.5s ease-out';
     }
-    
+
     progressBar.style.width = `${clampedProgress}%`;
-    
+
     this.emit('ui:progressUpdated', { selector, progress: clampedProgress });
   }
 
@@ -275,7 +275,7 @@ class UIManager extends BaseModule {
     } else {
       document.documentElement.classList.remove('dark');
     }
-    
+
     this.setConfig('ui.darkMode', enabled);
     this.emit('ui:darkModeToggled', { enabled });
   }
@@ -286,13 +286,13 @@ class UIManager extends BaseModule {
    */
   setAnimationsEnabled(enabled) {
     this.animations.enabled = enabled;
-    
+
     if (!enabled) {
       document.documentElement.style.setProperty('--animation-duration', '0s');
     } else {
       document.documentElement.style.removeProperty('--animation-duration');
     }
-    
+
     this.setConfig('ui.animations', enabled);
     this.emit('ui:animationsToggled', { enabled });
   }
@@ -304,14 +304,14 @@ class UIManager extends BaseModule {
   _initializeMobileMenu() {
     const btnMenu = this.$('#mobile-menu-button');
     const menu = this.$('#mobile-menu');
-    
+
     if (!btnMenu || !menu) return;
 
     btnMenu.addEventListener('click', () => {
       const isExpanded = btnMenu.getAttribute('aria-expanded') === 'true';
       btnMenu.setAttribute('aria-expanded', !isExpanded);
       menu.classList.toggle('open');
-      
+
       this.emit('ui:mobileMenuToggled', { expanded: !isExpanded });
     });
   }
@@ -363,17 +363,17 @@ class UIManager extends BaseModule {
         navigator.vibrate(200);
       }
     });
-    
+
     // 업적 해금 이벤트 리스너
     this.on('achievement:unlocked', (data) => {
       this.showAchievementUnlock(data.achievement);
     });
-    
+
     // 레벨 업 이벤트 리스너
     this.on('level:upgraded', (data) => {
       this.showLevelUp(data);
     });
-    
+
     // 능력 평가 완료 이벤트 리스너
     this.on('training:assessmentCompleted', (assessment) => {
       this.showNotification(
@@ -382,7 +382,7 @@ class UIManager extends BaseModule {
         5000
       );
     });
-    
+
     // 훈련 세션 시작 이벤트 리스너
     this.on('training:sessionStarted', (sessionData) => {
       this.showNotification(
@@ -391,7 +391,7 @@ class UIManager extends BaseModule {
         3000
       );
     });
-    
+
     // 훈련 운동 완료 이벤트 리스너
     this.on('training:exerciseCompleted', (exerciseData) => {
       if (exerciseData.result.responseTime < 200) {
@@ -402,7 +402,7 @@ class UIManager extends BaseModule {
         );
       }
     });
-    
+
     // 훈련 세션 완료 이벤트 리스너
     this.on('training:sessionCompleted', (summary) => {
       this.showNotification(
@@ -431,7 +431,7 @@ class UIManager extends BaseModule {
    */
   _createNotification(message, type, duration) {
     const id = this.generateId();
-    
+
     const typeStyles = {
       success: 'bg-green-500 text-white',
       error: 'bg-red-500 text-white',
@@ -528,7 +528,7 @@ class UIManager extends BaseModule {
 
     return modal;
   }
-  
+
   /**
    * 훈련 계획 표시 이름 가져오기
    * @private
@@ -539,7 +539,7 @@ class UIManager extends BaseModule {
       'intermediate': '중급자 훈련',
       'advanced': '고급자 훈련'
     };
-    
+
     return names[planType] || planType;
   }
 }

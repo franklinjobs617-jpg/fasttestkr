@@ -1094,6 +1094,44 @@
           >
             <i class="fa-solid fa-rotate-right"></i> 다시 도전하기
           </button>
+          
+          <!-- 최근 기록 패널 -->
+          <div id="recent-records-panel" class="mt-6 bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl p-6 text-white border border-slate-700">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-bold flex items-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left text-cyan-400"></i> 최근 기록
+              </h3>
+              <button id="clear-records-btn" class="text-xs bg-red-600 hover:bg-red-700 px-3 py-1 rounded-lg transition-colors">
+                기록 삭제
+              </button>
+            </div>
+            
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="border-b border-slate-700">
+                    <th class="pb-2 text-left text-cyan-400">#</th>
+                    <th class="pb-2 text-left text-cyan-400">반응속도</th>
+                    <th class="pb-2 text-left text-cyan-400">날짜</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-records-table-body">
+                  <tr>
+                    <td colspan="3" class="py-4 text-center text-slate-400">기록이 없습니다</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <div class="mt-4">
+              <h4 class="font-medium mb-2 text-purple-400 flex items-center gap-2">
+                <i class="fa-solid fa-chart-line"></i> 향상 추이
+              </h4>
+              <div class="h-24">
+                <canvas id="progress-chart" width="400" height="96"></canvas>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1109,6 +1147,7 @@
     <script src="js/modules/TrainingManager.js"></script>
     <script src="js/modules/DataManager.js"></script>
     <script src="js/modules/TestEngine.js"></script>
+    <script src="js/modules/RecentRecordsManager.js"></script>
     <script src="js/modules/UIManager.js"></script>
     <script src="js/app.js"></script>
 
@@ -1320,6 +1359,16 @@
             : "bg-green-100 text-green-700"
         }`;
 
+        // Trigger test completed event for modules
+        if (window.moduleSystem && window.moduleSystem.getEventBus()) {
+          window.moduleSystem.getEventBus().emit('test:completed', {
+            average: avg,
+            tier: tier,
+            scores: [...scores],
+            timestamp: new Date().toISOString()
+          });
+        }
+
         // Modal Open
         modal.classList.remove("opacity-0", "pointer-events-none");
         modal.querySelector("div.transform").classList.remove("scale-95");
@@ -1412,6 +1461,19 @@
           window.moduleSystem.getEventBus().on('app:ready', () => {
             console.log('✅ 模块化系统已启动，原有功能保持兼容');
             
+            // 初始化最近记录管理器
+            try {
+              const recentRecordsManager = window.moduleSystem.getModule('RecentRecordsManager');
+              if (recentRecordsManager) {
+                // 初始更新最近记录表和图表
+                recentRecordsManager.updateRecordsTable();
+                recentRecordsManager.updateProgressChart();
+                console.log('📊 최근 기록 기능 활성화');
+              }
+            } catch (error) {
+              console.error('최근 기록 기능 초기화 오류:', error);
+            }
+            
             // 可以在这里添加新功能的初始化
             // 例如：显示欢迎提示、检查新功能等
             if (window.moduleSystem.getConfig().isFeatureEnabled('achievements')) {
@@ -1422,6 +1484,16 @@
           // 监听测试完成事件，展示新的结果界面
           window.moduleSystem.getEventBus().on('test:completed', (results) => {
             console.log('📊 测试完成，新的数据分析可用:', results);
+            
+            // 触发最近记录更新
+            try {
+              const recentRecordsManager = window.moduleSystem.getModule('RecentRecordsManager');
+              if (recentRecordsManager && results && results.average) {
+                recentRecordsManager.addRecord(results.average);
+              }
+            } catch (error) {
+              console.error('최근 기록 업데이트 오류:', error);
+            }
           });
         }
       });
