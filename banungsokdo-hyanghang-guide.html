@@ -159,7 +159,7 @@
         <div class="hidden md:flex items-center gap-4">
           <div class="flex items-center gap-2 text-xs font-medium text-slate-400 bg-slate-100 px-3 py-1.5 rounded-full">
             <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-            <span>1,240명 측정 중</span>
+            <span>회원가입 없이 무료</span>
           </div>
         </div>
 
@@ -853,13 +853,13 @@
               <a href="/banungsokdo-hyanghang-guide.html" class="text-blue-600 font-bold">반응속도 향상 가이드</a>
             </li>
             <li>
-              <a href="/privacy-policy.html" class="text-slate-500 hover:text-blue-600 transition-colors">개인정보처리방침</a>
+              <a href="/privacy.html" class="text-slate-500 hover:text-blue-600 transition-colors">개인정보처리방침</a>
             </li>
             <li>
-              <a href="/terms-of-service.html" class="text-slate-500 hover:text-blue-600 transition-colors">이용약관</a>
+              <a href="/terms.html" class="text-slate-500 hover:text-blue-600 transition-colors">이용약관</a>
             </li>
             <li>
-              <a href="/contact.html" class="text-slate-500 hover:text-blue-600 transition-colors">문의하기</a>
+              <a href="/about.html#contact" class="text-slate-500 hover:text-blue-600 transition-colors">문의하기</a>
             </li>
           </ul>
         </div>
@@ -902,35 +902,7 @@
   </footer>
   <script>
     // ===== Mobile Menu Logic (已修正) =====
-    const mobileMenuButton = document.getElementById("mobile-menu-button");
-    const mobileMenu = document.getElementById("mobile-menu");
-    const iconMenu = document.getElementById("icon-menu");
-    const iconClose = document.getElementById("icon-close");
 
-    if (mobileMenuButton && mobileMenu && iconMenu && iconClose) {
-      mobileMenuButton.addEventListener("click", () => {
-        const isOpen = mobileMenu.classList.contains("open");
-        if (isOpen) {
-          mobileMenu.classList.remove("open");
-          iconMenu.classList.remove("hidden");
-          iconClose.classList.add("hidden");
-        } else {
-          mobileMenu.classList.add("open");
-          iconMenu.classList.add("hidden");
-          iconClose.classList.remove("hidden");
-        }
-      });
-
-      // Close menu when clicking links
-      const mobileMenuLinks = mobileMenu.querySelectorAll("a");
-      mobileMenuLinks.forEach((link) => {
-        link.addEventListener("click", () => {
-          mobileMenu.classList.remove("open");
-          iconMenu.classList.remove("hidden");
-          iconClose.classList.add("hidden");
-        });
-      });
-    }
 
     // ===== FAQ Toggle Logic =====
     function toggleFAQ(button) {

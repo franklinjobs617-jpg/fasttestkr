@@ -22,7 +22,7 @@ class PrecisionTimer {
    * @returns {number} 计时结果（毫秒）
    */
   stop() {
-    if (!this.startTime) {
+    if (this.startTime === null) {
       throw new Error('Timer not started');
     }
     
@@ -37,7 +37,7 @@ class PrecisionTimer {
    * @returns {number} 已过去的时间（毫秒）
    */
   getElapsed() {
-    if (!this.startTime) {
+    if (this.startTime === null) {
       return 0;
     }
     

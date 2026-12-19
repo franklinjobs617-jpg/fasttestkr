@@ -122,7 +122,7 @@
         <div class="hidden md:flex items-center gap-4">
           <div class="flex items-center gap-2 text-xs font-medium text-slate-400 bg-slate-100 px-3 py-1.5 rounded-full">
             <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-            <span>1,240명 측정 중</span>
+            <span>회원가입 없이 무료</span>
           </div>
         </div>
 
@@ -674,22 +674,9 @@
   </footer>
   <script>
     // Mobile Menu
-    const mobileMenuBtn = document.getElementById("mobile-menu-button");
-    const mobileMenu = document.getElementById("mobile-menu");
     // const iconMenu = document.getElementById("icon-menu"); // Removed - Element does not exist in HTML
     // const iconClose = document.getElementById("icon-close"); // Removed - Element does not exist in HTML
 
-    if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener("click", () => {
-        const isOpen = mobileMenu.classList.contains("open");
-        if (isOpen) {
-          mobileMenu.classList.remove("open");
-          // Simplified logic: Since only one icon (bars) is in HTML, only toggling menu visibility is needed.
-        } else {
-          mobileMenu.classList.add("open");
-        }
-      });
-    }
 
     // Sound Test Logic
     const AudioContext = window.AudioContext || window.webkitAudioContext;
