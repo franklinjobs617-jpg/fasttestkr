@@ -131,7 +131,7 @@
         <div class="hidden md:flex items-center gap-4">
           <div class="flex items-center gap-2 text-xs font-medium text-slate-400 bg-slate-100 px-3 py-1.5 rounded-full">
             <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-            <span>1,240명 측정 중</span>
+            <span>회원가입 없이 무료</span>
           </div>
         </div>
 
@@ -317,7 +317,7 @@
           <p>
             우리는 Google AdSense의 공식 파트너로서, 광고 정책을 엄격히
             준수하며 안전하고 적절한 광고 환경을 제공합니다. 광고와 관련된
-            문의나 불만은 [연락처 이메일]로 제출해주시면 신속하게
+            문의나 불만은 support@reactfasttest.com로 제출해주시면 신속하게
             처리하겠습니다.
           </p>
         </section>
@@ -420,7 +420,7 @@
               <div class="hidden px-6 pb-6 text-slate-600 text-base leading-relaxed border-t border-slate-200/50 pt-4">
                 A: 광고는 무료 서비스 운영에 필수적인 수익원입니다. 광고 차단
                 소프트웨어 사용 시 일부 서비스 기능이 제한될 수 있습니다. 만약
-                특정 광고가 부적절하다고 생각하시면 [연락처 이메일]로 광고
+                특정 광고가 부적절하다고 생각하시면 support@reactfasttest.com로 광고
                 URL과 함께 제보해주시면 검토 후 차단하겠습니다.
               </div>
             </div>
@@ -446,7 +446,7 @@
           </div>
         </section>
 
-        <section>
+        <section id="contact">
           <h2 class="flex items-center gap-3">
             <span
               class="w-8 h-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-lg font-bold">6</span>
@@ -464,19 +464,19 @@
               <ul class="text-slate-600 space-y-4 list-none p-0 text-sm">
                 <li class="flex flex-col gap-1">
                   <strong class="text-slate-800">일반 문의</strong>
-                  <span class="text-slate-500 font-mono">[GENERAL_EMAIL@example.com]</span>
+                  <span class="text-slate-500 font-mono">support@reactfasttest.com</span>
                 </li>
                 <li class="flex flex-col gap-1">
                   <strong class="text-slate-800">광고 관련 문의</strong>
-                  <span class="text-slate-500 font-mono">[AD_EMAIL@example.com]</span>
+                  <span class="text-slate-500 font-mono">support@reactfasttest.com</span>
                 </li>
                 <li class="flex flex-col gap-1">
                   <strong class="text-slate-800">개인정보 관련 문의</strong>
-                  <span class="text-slate-500 font-mono">[PRIVACY_EMAIL@example.com]</span>
+                  <span class="text-slate-500 font-mono">support@reactfasttest.com</span>
                 </li>
                 <li class="flex flex-col gap-1">
                   <strong class="text-slate-800">협력 제안</strong>
-                  <span class="text-slate-500 font-mono">[PARTNER_EMAIL@example.com]</span>
+                  <span class="text-slate-500 font-mono">support@reactfasttest.com</span>
                 </li>
               </ul>
             </div>
@@ -489,7 +489,7 @@
                 <p class="text-slate-600 mb-2">평일 9:00 ~ 18:00</p>
                 <p class="text-slate-400 text-sm">(주말 및 공휴일 제외)</p>
               </div>
-              <a href="/contact"
+              <a href="mailto:support@reactfasttest.com"
                 class="inline-flex items-center justify-center gap-2 bg-slate-900 text-white font-semibold px-6 py-4 rounded-xl hover:bg-slate-800 transition-colors mt-8 w-full shadow-lg shadow-slate-900/20">
                 <i class="fas fa-envelope"></i>
                 빠른 문의하기
@@ -603,34 +603,7 @@
 
   <script>
     // ===== Mobile Menu Logic =====
-    const mobileMenuButton = document.getElementById("mobile-menu-button");
-    const mobileMenu = document.getElementById("mobile-menu");
-    const iconMenu = document.getElementById("icon-menu");
-    const iconClose = document.getElementById("icon-close");
 
-    if (mobileMenuButton && mobileMenu) {
-      mobileMenuButton.addEventListener("click", () => {
-        const isOpen = mobileMenu.classList.contains("open");
-        if (isOpen) {
-          mobileMenu.classList.remove("open");
-          iconMenu.classList.remove("hidden");
-          iconClose.classList.add("hidden");
-        } else {
-          mobileMenu.classList.add("open");
-          iconMenu.classList.add("hidden");
-          iconClose.classList.remove("hidden");
-        }
-      });
-
-      const mobileMenuLinks = mobileMenu.querySelectorAll("a");
-      mobileMenuLinks.forEach((link) => {
-        link.addEventListener("click", () => {
-          mobileMenu.classList.remove("open");
-          iconMenu.classList.remove("hidden");
-          iconClose.classList.add("hidden");
-        });
-      });
-    }
 
     // ===== FAQ Toggle Functionality =====
     function toggleFAQ(button) {

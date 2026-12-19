@@ -4,24 +4,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileMenu = document.getElementById("mobile-menu");
 
     if (mobileMenuButton && mobileMenu) {
-        mobileMenuButton.addEventListener("click", () => {
-            const isOpen = mobileMenu.classList.contains("open");
-            if (isOpen) {
-                mobileMenu.classList.remove("open");
-                mobileMenuButton.setAttribute('aria-expanded', 'false');
-            } else {
-                mobileMenu.classList.add("open");
-                mobileMenuButton.setAttribute('aria-expanded', 'true');
-            }
+        const setOpen = open => {
+            mobileMenu.classList.toggle('open', open);
+            if (mobileMenu.tagName !== 'NAV') mobileMenu.hidden = !open;
+            mobileMenuButton.setAttribute('aria-controls', mobileMenu.id);
+            mobileMenuButton.setAttribute('aria-expanded', String(open));
+            mobileMenuButton.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+            document.getElementById('icon-menu')?.classList.toggle('hidden', open);
+            document.getElementById('icon-close')?.classList.toggle('hidden', !open);
+        };
+        setOpen(false);
+        mobileMenuButton.addEventListener('click', () => {
+            const open = !mobileMenu.classList.contains('open');
+            setOpen(open);
+            if (open) mobileMenu.querySelector('a')?.focus({preventScroll:true});
         });
-
-        // Close menu when clicking links
-        const mobileMenuLinks = mobileMenu.querySelectorAll("a");
-        mobileMenuLinks.forEach((link) => {
-            link.addEventListener("click", () => {
-                mobileMenu.classList.remove("open");
-                mobileMenuButton.setAttribute('aria-expanded', 'false');
-            });
+        mobileMenu.addEventListener('click', event => {
+            if (event.target.closest('a')) setOpen(false);
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && mobileMenu.classList.contains('open')) {
+                setOpen(false);
+                mobileMenuButton.focus();
+            }
         });
     }
 
